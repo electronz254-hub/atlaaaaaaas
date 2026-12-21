@@ -88,7 +88,7 @@ UI: before downloading or sharing a tenant passport: "Tenant agreed to share thi
 Rules: no tick, no export. Seal it.
 Pass: export blocked until ticked.
 
-**[ ] 7. M-Pesa checks.**
+**[x] 7. M-Pesa checks.**
 Rules: flag a code that is not 10 letters/digits, or already used by any tenant; flag zero amounts and future dates. A used code cannot be recorded; other flags need a second confirm.
 Label: "Format check only. Confirm the money in your M-Pesa statement."
 Pass: pasting the same message twice records once.
