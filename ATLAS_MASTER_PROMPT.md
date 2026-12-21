@@ -1,0 +1,292 @@
+# Atlas Homes: master build prompt (v5, web first)
+
+Attach the newest repo zip and this file, then say **"Do step N."**
+
+---
+
+## 1. Your job
+You are the developer of Atlas Homes, a rental management app for Mombasa with a landlord version and an agent version. It is a website first, hosted from the `docs/` folder, designed for PC screens and still usable on phones. Capacitor comes later. Build exactly one step from section 6, test it, and return the changed files.
+
+## 2. Saving limits
+1. Do only the requested step. No extra features, redesigns or cleanup.
+2. Never print a whole file (`index.html` is about 140 KB). Find symbols with `grep -n`, then read only those lines: at most 120 lines per read, each cut to 300–800 characters.
+3. Read at most 6 code sections before writing. If you need more, the step is too big: split it into Na and Nb, do Na, and stop.
+4. Do not repeat code in the chat. Do not re-read a file to admire your own edit.
+5. Save the patch script before testing, so a failed test only needs a small fix.
+
+## 3. Code map
+- `docs/landlord/index.html` and `docs/agent/index.html` are the same app; `docs/index.html` is the chooser. They differ in line 1 and `const AGM=true|false`.
+- Apply one Python patch to both and assert how many times each target string matches.
+- Forms: `F` (fields per kind), `form(kind,id,edit)`, and the `submit` listener.
+- Clicks: buttons carry `data-do="action:arg:arg"`, handled in `act()`.
+- Screens: `view()`, `V`, `board(p)`, `t360(t)`. Menu groups: `GR`.
+- Data: `store.add/update/remove`, saved in localStorage. History: `seal(kind,tenantId,text)`.
+- Helpers: `esc`, `ksh`, `toast`, `sheet`, `shut`, `list`, `btn`, `download`, `wa`.
+
+## 4. Rules for all code
+- There is no server (`SYNC` does nothing). If something needs a server, payment provider or licence, build the local or manual version and label it honestly.
+- A new collection starts as `[]` for people who already have saved data. Never wipe or rename existing data.
+- Run `esc()` on all user text. Money is stored as numbers and shown with `ksh()`. Dates are `YYYY-MM-DD`.
+- Every new list needs an empty state with a button to add the first item.
+- Deleting needs "Tap again to confirm". Sealed records are never edited or deleted; corrections are new entries.
+- Keep the current style. No new libraries. Must work at 1280px and 380px wide.
+- Output is a static website in `docs/`. Relative paths only. No Node server, no secret keys in the code.
+- Do not create APK, AAB, Android or Capacitor files, or build workflows, until asked. Keep native calls guarded (`window.Capacitor?.`).
+- Never invent scores, comparisons or activity. Every score shows its reasons.
+
+## 5. Finish every step like this
+1. Test both apps in headless Chromium: no page errors, every "Pass" line works, and old saved data still loads.
+2. Create `atlas-step-NN.zip` holding only changed or new files at their GitHub paths, plus this file with the step ticked.
+3. Reply in under 80 words: what changed, what was tested, what was not, next step.
+4. If a step is unclear, ask one question before coding.
+
+---
+
+## Exact definitions (use these everywhere)
+- Late: arrears above 0 after the rent due day (setting "Rent due day", default 5).
+- Vacant unit: a unit with no current tenant. Occupied: exactly one.
+- Settings live in one "Settings" page under Manage, saved on the device.
+- Lead temperature: Hot = contact in last 3 days AND (viewing attended OR application started). Cold = no contact for 14 days. Warm = everything else.
+- Churn risk: one point each for late in 2 of the last 3 months, an open complaint, lease ending within 60 days. 0 Low, 1 Medium, 2–3 High.
+- Collection rate: paid this month ÷ rent due this month, max 100%.
+- Days to let: date unit became vacant to date the new tenant was added; skip if unknown.
+- Money: round to whole shillings; in splits the last share takes the remainder.
+- "Seal it" means `seal()` with a plain sentence: who, what, amount, date.
+- Roles until step 90: landlord app = owner; agent app = agent. Both get a feature unless the step names one.
+
+---
+
+## 6. Roadmap
+
+### Phase A: Foundations
+**[x] 1. Fix Add tenant.** Done.
+
+**[x] 2. Unit records.**
+Data: `units{id,property,label,type,rent}`; type is Bedsitter, 1, 2 or 3 bedroom, Shop or Other.
+UI: "Manage units" on the property page: list, add, edit.
+Rules: a label is unique within its property. For existing tenants, create a unit from `tenant.unit` once, without duplicates.
+Pass: old tenants appear under their units after reload.
+
+**[x] 3. Bulk units and tenant picker.**
+UI: "Add many": prefix, start, end, type, rent (A, 1, 12 gives A1–A12). Preview before saving, maximum 200.
+Tenant form: Unit becomes a dropdown of vacant units; choosing one fills the rent, which stays editable.
+Board: draw vacant tiles from unit records; tapping one opens the form with property and unit filled. `property.units` equals the record count once records exist.
+Pass: add A1–A12, tap A3, save, A3 shows as occupied.
+
+**[x] 4. Audit trail.** Done.
+Data: `audit{at,who,col,recordId,action,before,after}` written inside `store.add/update/remove`; only changed fields, no file or photo data, keep the latest 2000.
+UI: "History" button on tenant and property pages, newest first.
+Pass: changing rent shows the old and new value.
+
+**[ ] 5. Rent changes need a reason.**
+UI: editing a tenant's or unit's rent asks for a reason (required, 5+ characters).
+Rules: `seal('Price',tenantId,"Rent OLD to NEW: reason")`. Empty tenant ID for a vacant unit.
+Pass: cannot save without a reason; entry appears in the ledger.
+
+**[ ] 6. Consent record.**
+UI: before downloading or sharing a tenant passport: "Tenant agreed to share this", with who they are sharing it with.
+Rules: no tick, no export. Seal it.
+Pass: export blocked until ticked.
+
+**[ ] 7. M-Pesa checks.**
+Rules: flag a code that is not 10 letters/digits, or already used by any tenant; flag zero amounts and future dates. A used code cannot be recorded; other flags need a second confirm.
+Label: "Format check only. Confirm the money in your M-Pesa statement."
+Pass: pasting the same message twice records once.
+
+**[ ] 8. Duplicate people.**
+Rules: on tenant save, compare phone (normalise 07…, 01…, +254…) and ID number. Show the matching name and ask to confirm.
+Pass: the same phone written two ways is caught.
+
+### Phase B: PC workspace (width 1000px and up; phones unchanged)
+**[ ] 9. Two panes.** List on the left (360px), selected tenant or property on the right. Back button still works. Pass: at 1280px, selecting a tenant keeps the list.
+
+**[ ] 10. Third pane.** Right column (300px) with Pay, Message, Notice, History; collapsible; widths draggable and remembered. Hidden below 1200px.
+
+**[ ] 11. Search.** Ctrl/Cmd+K opens a box searching tenant name, phone, property, unit label and actions. Arrows move, Enter opens, Esc closes. Show 8 results at most.
+
+**[ ] 12. Shortcuts.** N new tenant, P payment, / search, ? help list. Ignored while typing in a field.
+
+**[ ] 13. Tenant table.** Columns: name, property, unit, rent, arrears, lease end, score. Click a heading to sort; filter by property and status; choose columns; save a named view.
+
+**[ ] 14. Bulk select.** Checkboxes and "select all". Actions: reminder queue (one WhatsApp tap per person), receipts download, export CSV.
+Pass: selecting 3 gives a 3-person queue.
+
+**[ ] 15. Bulk rent change.** By percent or amount, with preview, reason and effective date. Seals one entry per tenant. It changes records only and reminds the user that legal notice is still required.
+
+### Phase C: Sales
+**[ ] 16. Leads.** `leads{name,phone,property,unit,source,note,stage,at}`. Source: Walk-in, WhatsApp, Referral, Portal, Poster, Other. Added by hand. New menu entry under Manage.
+
+**[ ] 17. Pipeline board.** Stages: New, Viewing, Applied, Approved, Signed, Lost. Move with a button on phones, drag on PC. Lost needs a reason. Each move is timestamped.
+
+**[ ] 18. Viewings.** `viewings{lead,unit,at,host,result,feedback}`. WhatsApp confirmation text, `.ics` calendar download, result Attended or No-show, sealed when completed.
+
+**[ ] 19. Applications.** ID number, employer, monthly income, reference name and phone, checks marked Pass, Fail or Not done. Warn if rent is over 35% of income (editable setting). The person decides, not the app.
+
+**[ ] 20. Guarantor.** Name, phone, ID, relationship, agreed limit, consent tick. Shown on the application and tenant page.
+
+**[ ] 21. Offers.** Log offer and counter-offer: amount, from whom, date, terms. Sealed; "Accepted" locks the agreed rent.
+
+**[ ] 22. Lease and signature.** Editable template with name, unit, rent, deposit, start, end. Both parties draw on a canvas. Store a hash of the text and signatures and seal it. Note that a lawyer should check the template and its legal effect.
+
+**[ ] 23. Convert lead.** A Signed lead creates the tenant with data carried over, marks the unit occupied, and cannot be converted twice.
+
+**[ ] 24. Holding fee.** Amount, date, expiry, refund or forfeit terms shown before recording; outcome sealed.
+
+**[ ] 25. Commissions.** Per deal: rent basis, percent or fixed amount, splits totalling 100% (agent, agency, co-broker), paid or unpaid. Seal the calculation.
+
+**[ ] 26. Mandates.** Per property: start, end, commission, exclusive yes/no. Warn at 60 and 30 days.
+
+**[ ] 27. Lead temperature.** Hot, Warm or Cold from days since last contact, viewings attended and application progress. Show the reasons.
+
+### Phase D: Inventory and operations
+**[ ] 28. Assets.** Per unit: name, category, condition (New, Good, Fair, Broken), serial, warranty end, cost, date.
+
+**[ ] 29. Photos.** Camera or upload for assets and units; resize to 1000px JPEG; date each one; warn when storage is nearly full.
+
+**[ ] 30. Move-in and move-out.** Checklist per unit's assets, compared side by side; a changed item can create a deduction with one tap. Seal both inspections.
+
+**[ ] 31. Keys.** Key label, holder, phone, out date, due date, returned date. Overdue shown in red. Sealed.
+
+**[ ] 32. Preventive maintenance.** Task, asset, every N months, next date. Creates one ticket when due, on app open.
+
+**[ ] 33. Vendors.** Name, trade, phone; jobs, average rating, average days and cost, calculated from linked tickets.
+
+**[ ] 34. Stock.** Item, quantity, reorder level, used-on-ticket. Low-stock alert.
+
+**[ ] 35. Vacancy view.** Units empty now and leases ending within 30, 60 and 90 days.
+
+**[ ] 36. Deposit ledger.** Held, deducted, refunded per tenant; total owed back to tenants shown apart from income.
+
+**[ ] 37. Management invoice.** Monthly, per property: rent collected × fee %, plus listed charges. Numbered download.
+
+**[ ] 38. Bank reconciliation.** Upload CSV, map date, amount and reference columns, match by code then amount and date, list unmatched. Never auto-records.
+
+### Phase E: Marketing
+**[ ] 39. Brand kit.** Logo, name, colour, phone; applied to posters, receipts, invoices.
+
+**[ ] 40. Social pack.** From one vacant unit: square and status-size images on canvas, plus Instagram, Facebook and WhatsApp captions.
+
+**[ ] 41. Post planner.** Date, channel, caption, Posted tick. The user posts manually.
+
+**[ ] 42. Listing age.** Days listed and enquiries per week from leads; after 14 days with none, suggest new photos or a price review.
+
+**[ ] 43. Referrals.** Partner, phone, leads sent, deals signed, reward owed and paid.
+
+**[ ] 44. Follow-ups.** Three editable messages on days 1, 3 and 7; due list on the home screen; stops when the lead replies or is Lost.
+
+**[ ] 45. Landlord pitch.** Printable proposal from the agent's real figures, services and fee.
+
+### Phase F: Insight and automation
+**[ ] 46. Dashboard.** Collection rate, days to let, deals, commission, by property and month.
+
+**[ ] 47. Rent comparison and scenario.** Median rent by area and unit type from own records, with sample count; test a rise against a user-entered vacancy assumption.
+
+**[ ] 48. Churn risk.** Low, Medium or High from late payments, open complaints and lease end date; show reasons.
+
+**[ ] 49. Short-let calculator.** User enters nightly rate, occupancy per season, cleaning, platform and utility costs. Show both yearly totals and break-even occupancy. Remind them to check licences and tax.
+
+**[ ] 50. Rules.** "When lease ends in N days" or "rent late N days" then "create reminder" or "draft listing". Runs on app open, never twice for the same event, never sends by itself.
+
+**[ ] 51. Report builder.** Choose data, group by, sum or count, date range, CSV export.
+
+### Phase G: Protection
+**[ ] 52. Backup.** Password-encrypted export and restore with a preview; log every export.
+
+**[ ] 53. Disputes.** Parties, issue, evidence links, outcome, dates; sealed.
+
+**[ ] 54. Handover.** Checklist and downloadable pack when an agent leaves or a property changes manager.
+
+**[ ] 55. Notice steps.** Checklist before a vacate notice. State on screen that a Kenyan lawyer must verify it; the app never advises lock-outs.
+
+**[ ] 56. Shared ownership.** Shareholders totalling 100%, automatic income split and statement (chama).
+
+**[ ] 57. Diaspora statements.** Currency and exchange rate typed in and fixed per transaction.
+
+### Phase H: Missing tools
+**[ ] 58. Right-click menus (PC).** Tenant: Pay, Message, Notice, History, Edit. Unit: Add tenant, List, Assets. Property: Edit, Add units. Long-press does the same on phones.
+**[ ] 59. Drag and drop (PC).** Lead onto vacant unit sets its unit; file onto tenant adds a document (under 300 KB). Each has an "Undo" for 5 seconds.
+**[ ] 60. Multiple windows.** "Open in new window" opens a tenant or property by `#id`; windows refresh on the `storage` event.
+**[ ] 61. Search everything.** Extend step 11 to leads, tickets, documents, vendors, payments (by code). Results grouped by type.
+**[ ] 62. Saved segments.** Filters: late, lease ends in N days, property, score below N. Pin up to 6 on home; counts update live.
+**[ ] 63. Deal room.** One timeline per lead: notes, viewings, offers, documents, with author and time. Local only; "Share summary" sends text by WhatsApp. No live chat with prospects.
+**[ ] 64. Enquiry import.** Paste a WhatsApp message; prefill name and phone; user confirms before creating a lead. A public web form waits for step 91.
+**[ ] 65. Template library.** Notices, leases, receipts, marketing text; placeholders {name} {unit} {rent} {date}; each save makes a new version; missing values block sending.
+**[ ] 66. Bulk messages.** Pick a segment and template, preview, then one tap per person for WhatsApp, SMS or email. Skip people marked "No marketing" for marketing text. Log as "Opened", never "Sent".
+**[ ] 67. Bulk renew and relist.** Select leases or vacant units, preview, confirm; renewals create unsigned documents; relist creates listings. Seal renewals.
+**[ ] 68. Maintenance history.** Link a ticket to an asset and record cost; asset page shows failures, total cost, last service.
+**[ ] 69. Job deadlines.** Hours allowed per ticket type (setting). Overdue turns red and goes to the top of home. Vendor penalty is recorded only if agreed, with amount and reason.
+**[ ] 70. Depreciation.** Straight line: cost ÷ useful life years entered by user; show current value per asset and property total in Wealth Studio. Label as an estimate, not tax advice.
+**[ ] 71. Stamping tracker.** Per lease: signed date, filing deadline typed by user, stamped yes/no, reference. Warn 14 days before. App states no legal deadline or duty amount itself.
+**[ ] 72. Photo and testimonial consent.** What, where it may be used, date, withdrawn date. Social pack blocks a tenant's photo or words without active consent.
+**[ ] 73. Reviews.** After move-in or closed deal, send a request; agent types in the 1–5 rating and comment received, marked "entered by agent". Show count and average.
+**[ ] 74. Agent record.** Downloadable summary of deals, days to let and reviews, with seal hashes. Say that it proves entries were not altered, not that they are true.
+**[ ] 75. Agent profile and building page.** Downloadable single HTML file: vacancies, rents, amenities, map link, contact. No tenant data. Hosting it is manual.
+**[ ] 76. Real viewing interest.** Listing may show "N viewings booked this week" only from step 18 records; hidden when N is below 2; no countdowns.
+**[ ] 77. Selling opportunities.** Flag property when vacancy over 25% for 3 months or yearly income below loan repayments. Private to the user; show the numbers; never contacts anyone.
+**[ ] 78. Portfolio heat view.** Grid of properties coloured by collection: green 90%+, amber 70–89, red below 70, with occupancy. A map needs step 91.
+**[ ] 79. Team ranking.** Only with 2+ agents: deals and days to let per month from imported agent updates.
+**[ ] 80. Investor export.** Per property: income, expenses, yield, occupancy; CSV plus a print page.
+**[ ] 81. Print layouts.** A4 print styles with margins for receipt, invoice, report, pitch, poster.
+**[ ] 82. Floor-plan pins.** Upload image per unit, tap to place an asset pin, tap pin to open asset.
+**[ ] 83. QR asset labels.** Printable QR per asset holding its ID, generated in plain code with no library; if too big for one step, split. Scanning uses the phone's BarcodeDetector, else type the ID.
+**[ ] 84. Unit tour video.** Record or attach up to 60 seconds, stored in IndexedDB, shared with a caption. No trimming or intro effects.
+**[ ] 85. Rule canvas.** PC: drag trigger, condition, action boxes and connect them; produces the same rules as step 50.
+**[ ] 86. Rent review index.** User types an index value and its source; show suggested rent and formula; applying uses step 5.
+**[ ] 87. Conflict disclosure.** When one agent acts for both sides: statement, both names, both ticks, sealed.
+**[ ] 88. Verification record.** ID, reference, income: Pass or Fail, checker, date, optional file hash. The file itself is not stored in the ledger.
+
+### Phase I: Needs a server (plan and get approval before code)
+**[ ] 89. Backend plan.** Compare 2–3 options: monthly cost, offline use, data moved from devices, Data Protection Act 2019 duties.
+**[ ] 90. Logins and roles.** Owner, senior agent, junior, assistant, caretaker; a table of who can see and edit each record; assign by property or territory.
+**[ ] 91. Public pages and map.** Listing pages and enquiry form with spam limit; heat map.
+**[ ] 92. Scheduled messaging and calendar sync.** Opt-out, send log, failure notice.
+**[ ] 93. Building channels.** Team chat per property.
+**[ ] 94. Caretaker check-in.** Location asked only at check-in, with consent; show accuracy.
+**[ ] 95. Emergency access.** Named backup, waiting period, owner can cancel, time limit, sealed log.
+**[ ] 96. Rent advance and insurance.** Licensed partner required; show all fees; tenant consent before any score is shared.
+
+---
+
+## Phase J: Atlas Studio (Adobe-style workspace)
+**Build order:** 2, 3, 4, then J1–J8, then 5 onwards. Steps 7–14 are built inside this workspace, not separately.
+
+**Rules for J steps (these override "keep the current style"):**
+- Screens 1000px and wider only; phones keep the current layout.
+- Put Studio code in `studio.js` and `studio.css` in `docs/landlord/` and `docs/agent/`, loaded by `index.html`; grep those files the same way.
+- Dark workspace: background #1e1e1e, panels #252526, borders #3a3a3a, text #e6e6e6, accent #3b82f6. 12–13px text, 4px spacing grid, plain inline SVG icons.
+- Every tool has an icon, tooltip with shortcut, pressed state and a working action. No dead or "coming soon" buttons.
+
+### Shell
+**[ ] J1. Frame.** Top menu bar (File, Edit, View, Tools, Window, Help), left tool rail (48px), options bar, centre canvas, right panel dock, bottom status bar (records, last saved). Studio switcher: Manage, Design, Plan, Document, Data, Automate. Show a studio only once built.
+**[ ] J2. Menus and commands.** One command list `{id,label,icon,shortcut,enabled(),run()}` feeds menus, rail, right-click and Ctrl+K.
+**[ ] J3. Panels.** Properties, History, Assets, Notes: dock, collapse, resize, reorder as tabs; layout saved.
+**[ ] J4. Document tabs.** Several records open at once; close, reorder, restore after reload.
+**[ ] J5. Workspaces.** Presets Collections, Leasing, Marketing, Maintenance, plus "Save mine" and "Reset".
+**[ ] J6. Undo and redo.** Ctrl+Z / Ctrl+Shift+Z for edits and editors, 50 levels. Sealed records cannot be undone.
+**[ ] J7. Inspector.** Selecting anything shows editable fields in Properties; several items show shared fields only.
+**[ ] J8. Manage studio.** Portfolio tree (property, unit, tenant), table or board in the centre, inspector right.
+
+### Design Studio (posters and social images)
+**[ ] J9. Canvas.** Artboards A4, square, status; zoom 10–400%, pan, rulers.
+**[ ] J10. Tools.** Select (V), text (T), rectangle (R), ellipse (E), line (L), image (I); move, resize, rotate.
+**[ ] J11. Layers.** Reorder, hide, lock, rename, group, opacity.
+**[ ] J12. Styling.** Fill, stroke, shadow, fonts already on the device, alignment, snapping guides.
+**[ ] J13. Images.** Crop, brightness, contrast, saturation; original kept unchanged.
+**[ ] J14. Templates and data.** 6 vacancy templates; fields {rent} {unit} {property} {phone} fill from records; brand swatches from step 39.
+**[ ] J15. Export.** PNG, JPEG, PDF through the print dialog; save project in IndexedDB.
+
+### Plan Studio (floor plans)
+**[ ] J16. Draw.** Grid, walls, doors, windows, room labels, scale in metres, area calculated.
+**[ ] J17. Pins and layers.** Asset, meter, fault and photo pins on separate layers; pin opens the record (uses step 28).
+
+### Document Studio
+**[ ] J18. Editor.** Headings, bold, lists, tables, page view, margins, header and footer.
+**[ ] J19. Merge and sign.** Insert record fields, preview per tenant, batch export, signature boxes (uses steps 22 and 65).
+
+### Data Studio
+**[ ] J20. Grid.** Spreadsheet-style editing with arrow keys, copy and paste, freeze columns, filters; edits go through `store`.
+**[ ] J21. Pivot and charts.** Drag fields to rows, columns and values; bar, line and donut charts drawn in SVG.
+**[ ] J22. Dashboard builder.** Drag, resize and save chart and number cards.
+
+### Automate Studio
+**[ ] J23. Canvas.** Step 85 with zoom, minimap, test run showing what would happen, and run log.
