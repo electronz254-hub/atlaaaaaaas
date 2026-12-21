@@ -93,7 +93,7 @@ Rules: flag a code that is not 10 letters/digits, or already used by any tenant;
 Label: "Format check only. Confirm the money in your M-Pesa statement."
 Pass: pasting the same message twice records once.
 
-**[ ] 8. Duplicate people.**
+**[x] 8. Duplicate people.**
 Rules: on tenant save, compare phone (normalise 07…, 01…, +254…) and ID number. Show the matching name and ask to confirm.
 Pass: the same phone written two ways is caught.
 
