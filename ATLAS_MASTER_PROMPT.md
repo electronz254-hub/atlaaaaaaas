@@ -78,7 +78,7 @@ Data: `audit{at,who,col,recordId,action,before,after}` written inside `store.add
 UI: "History" button on tenant and property pages, newest first.
 Pass: changing rent shows the old and new value.
 
-**[ ] 5. Rent changes need a reason.**
+**[x] 5. Rent changes need a reason.**
 UI: editing a tenant's or unit's rent asks for a reason (required, 5+ characters).
 Rules: `seal('Price',tenantId,"Rent OLD to NEW: reason")`. Empty tenant ID for a vacant unit.
 Pass: cannot save without a reason; entry appears in the ledger.
