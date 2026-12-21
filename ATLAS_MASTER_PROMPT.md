@@ -98,13 +98,13 @@ Rules: on tenant save, compare phone (normalise 07…, 01…, +254…) and ID nu
 Pass: the same phone written two ways is caught.
 
 ### Phase B: PC workspace (width 1000px and up; phones unchanged)
-**[ ] 9. Two panes.** List on the left (360px), selected tenant or property on the right. Back button still works. Pass: at 1280px, selecting a tenant keeps the list.
+**[x] 9. Two panes.** List on the left (360px), selected tenant or property on the right. Back button still works. Pass: at 1280px, selecting a tenant keeps the list.
 
-**[ ] 10. Third pane.** Right column (300px) with Pay, Message, Notice, History; collapsible; widths draggable and remembered. Hidden below 1200px.
+**[x] 10. Third pane.** Right column (300px) with Pay, Message, Notice, History; collapsible; widths draggable and remembered. Hidden below 1200px.
 
-**[ ] 11. Search.** Ctrl/Cmd+K opens a box searching tenant name, phone, property, unit label and actions. Arrows move, Enter opens, Esc closes. Show 8 results at most.
+**[x] 11. Search.** Ctrl/Cmd+K opens a box searching tenant name, phone, property, unit label and actions. Arrows move, Enter opens, Esc closes. Show 8 results at most.
 
-**[ ] 12. Shortcuts.** N new tenant, P payment, / search, ? help list. Ignored while typing in a field.
+**[x] 12. Shortcuts.** N new tenant, P payment, / search, ? help list. Ignored while typing in a field.
 
 **[ ] 13. Tenant table.** Columns: name, property, unit, rent, arrears, lease end, score. Click a heading to sort; filter by property and status; choose columns; save a named view.
 
