@@ -83,7 +83,7 @@ UI: editing a tenant's or unit's rent asks for a reason (required, 5+ characters
 Rules: `seal('Price',tenantId,"Rent OLD to NEW: reason")`. Empty tenant ID for a vacant unit.
 Pass: cannot save without a reason; entry appears in the ledger.
 
-**[ ] 6. Consent record.**
+**[x] 6. Consent record.**
 UI: before downloading or sharing a tenant passport: "Tenant agreed to share this", with who they are sharing it with.
 Rules: no tick, no export. Seal it.
 Pass: export blocked until ticked.
