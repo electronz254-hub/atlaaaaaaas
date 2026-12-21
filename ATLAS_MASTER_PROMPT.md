@@ -106,12 +106,12 @@ Pass: the same phone written two ways is caught.
 
 **[x] 12. Shortcuts.** N new tenant, P payment, / search, ? help list. Ignored while typing in a field.
 
-**[ ] 13. Tenant table.** Columns: name, property, unit, rent, arrears, lease end, score. Click a heading to sort; filter by property and status; choose columns; save a named view.
+**[x] 13. Tenant table.** Columns: name, property, unit, rent, arrears, lease end, score. Click a heading to sort; filter by property and status; choose columns; save a named view.
 
-**[ ] 14. Bulk select.** Checkboxes and "select all". Actions: reminder queue (one WhatsApp tap per person), receipts download, export CSV.
+**[x] 14. Bulk select.** Checkboxes and "select all". Actions: reminder queue (one WhatsApp tap per person), receipts download, export CSV.
 Pass: selecting 3 gives a 3-person queue.
 
-**[ ] 15. Bulk rent change.** By percent or amount, with preview, reason and effective date. Seals one entry per tenant. It changes records only and reminds the user that legal notice is still required.
+**[x] 15. Bulk rent change.** By percent or amount, with preview, reason and effective date. Seals one entry per tenant. It changes records only and reminds the user that legal notice is still required.
 
 ### Phase C: Sales
 **[ ] 16. Leads.** `leads{name,phone,property,unit,source,note,stage,at}`. Source: Walk-in, WhatsApp, Referral, Portal, Poster, Other. Added by hand. New menu entry under Manage.
