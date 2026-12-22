@@ -124,11 +124,11 @@ Pass: selecting 3 gives a 3-person queue.
 
 **[x] 20. Guarantor.** Name, phone, ID, relationship, agreed limit, consent tick. Shown on the application and tenant page.
 
-**[ ] 21. Offers.** Log offer and counter-offer: amount, from whom, date, terms. Sealed; "Accepted" locks the agreed rent.
+**[x] 21. Offers.** Log offer and counter-offer: amount, from whom, date, terms. Sealed; "Accepted" locks the agreed rent.
 
-**[ ] 22. Lease and signature.** Editable template with name, unit, rent, deposit, start, end. Both parties draw on a canvas. Store a hash of the text and signatures and seal it. Note that a lawyer should check the template and its legal effect.
+**[x] 22. Lease and signature.** Editable template with name, unit, rent, deposit, start, end. Both parties draw on a canvas. Store a hash of the text and signatures and seal it. Note that a lawyer should check the template and its legal effect.
 
-**[ ] 23. Convert lead.** A Signed lead creates the tenant with data carried over, marks the unit occupied, and cannot be converted twice.
+**[x] 23. Convert lead.** A Signed lead creates the tenant with data carried over, marks the unit occupied, and cannot be converted twice.
 
 **[ ] 24. Holding fee.** Amount, date, expiry, refund or forfeit terms shown before recording; outcome sealed.
 
