@@ -122,7 +122,7 @@ Pass: selecting 3 gives a 3-person queue.
 
 **[x] 19. Applications.** ID number, employer, monthly income, reference name and phone, checks marked Pass, Fail or Not done. Warn if rent is over 35% of income (editable setting). The person decides, not the app.
 
-**[ ] 20. Guarantor.** Name, phone, ID, relationship, agreed limit, consent tick. Shown on the application and tenant page.
+**[x] 20. Guarantor.** Name, phone, ID, relationship, agreed limit, consent tick. Shown on the application and tenant page.
 
 **[ ] 21. Offers.** Log offer and counter-offer: amount, from whom, date, terms. Sealed; "Accepted" locks the agreed rent.
 
