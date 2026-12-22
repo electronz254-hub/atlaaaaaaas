@@ -116,11 +116,11 @@ Pass: selecting 3 gives a 3-person queue.
 ### Phase C: Sales
 **[x] 16. Leads.** `leads{name,phone,property,unit,source,note,stage,at}`. Source: Walk-in, WhatsApp, Referral, Portal, Poster, Other. Added by hand. New menu entry under Manage.
 
-**[ ] 17. Pipeline board.** Stages: New, Viewing, Applied, Approved, Signed, Lost. Move with a button on phones, drag on PC. Lost needs a reason. Each move is timestamped.
+**[x] 17. Pipeline board.** Stages: New, Viewing, Applied, Approved, Signed, Lost. Move with a button on phones, drag on PC. Lost needs a reason. Each move is timestamped.
 
-**[ ] 18. Viewings.** `viewings{lead,unit,at,host,result,feedback}`. WhatsApp confirmation text, `.ics` calendar download, result Attended or No-show, sealed when completed.
+**[x] 18. Viewings.** `viewings{lead,unit,at,host,result,feedback}`. WhatsApp confirmation text, `.ics` calendar download, result Attended or No-show, sealed when completed.
 
-**[ ] 19. Applications.** ID number, employer, monthly income, reference name and phone, checks marked Pass, Fail or Not done. Warn if rent is over 35% of income (editable setting). The person decides, not the app.
+**[x] 19. Applications.** ID number, employer, monthly income, reference name and phone, checks marked Pass, Fail or Not done. Warn if rent is over 35% of income (editable setting). The person decides, not the app.
 
 **[ ] 20. Guarantor.** Name, phone, ID, relationship, agreed limit, consent tick. Shown on the application and tenant page.
 
