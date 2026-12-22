@@ -114,7 +114,7 @@ Pass: selecting 3 gives a 3-person queue.
 **[x] 15. Bulk rent change.** By percent or amount, with preview, reason and effective date. Seals one entry per tenant. It changes records only and reminds the user that legal notice is still required.
 
 ### Phase C: Sales
-**[ ] 16. Leads.** `leads{name,phone,property,unit,source,note,stage,at}`. Source: Walk-in, WhatsApp, Referral, Portal, Poster, Other. Added by hand. New menu entry under Manage.
+**[x] 16. Leads.** `leads{name,phone,property,unit,source,note,stage,at}`. Source: Walk-in, WhatsApp, Referral, Portal, Poster, Other. Added by hand. New menu entry under Manage.
 
 **[ ] 17. Pipeline board.** Stages: New, Viewing, Applied, Approved, Signed, Lost. Move with a button on phones, drag on PC. Lost needs a reason. Each move is timestamped.
 
