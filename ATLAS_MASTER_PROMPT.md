@@ -30,6 +30,8 @@ You are the developer of Atlas Homes, a rental management app for Mombasa with a
 - Every new list needs an empty state with a button to add the first item.
 - Deleting needs "Tap again to confirm". Sealed records are never edited or deleted; corrections are new entries.
 - Keep the current style. No new libraries. Must work at 1280px and 380px wide.
+- **Split layout (1000px and wider):** wherever a screen has items to pick, especially tools, use the Tenants design: a 360px list on the left (title, round + button, search, filter tabs) and the selected item or work area on the right, with a short "Select …" message when nothing is chosen. Selecting keeps the list in place. Screens with nothing to pick (Settings, simple calculators) stay single.
+- **Phones (below 1000px) stay simple:** one column, list first, tap to open, Back to return. No side panes, tool rails or drag-only actions.
 - Output is a static website in `docs/`. Relative paths only. No Node server, no secret keys in the code.
 - Do not create APK, AAB, Android or Capacitor files, or build workflows, until asked. Keep native calls guarded (`window.Capacitor?.`).
 - Never invent scores, comparisons or activity. Every score shows its reasons.
@@ -130,11 +132,14 @@ Pass: selecting 3 gives a 3-person queue.
 
 **[x] 23. Convert lead.** A Signed lead creates the tenant with data carried over, marks the unit occupied, and cannot be converted twice.
 
-**[ ] 24. Holding fee.** Amount, date, expiry, refund or forfeit terms shown before recording; outcome sealed.
+**[x] 24. Holding fee.** Amount, date, expiry, refund or forfeit terms shown before recording; outcome sealed.
 
-**[ ] 25. Commissions.** Per deal: rent basis, percent or fixed amount, splits totalling 100% (agent, agency, co-broker), paid or unpaid. Seal the calculation.
+**[x] 25. Commissions.** Per deal: rent basis, percent or fixed amount, splits totalling 100% (agent, agency, co-broker), paid or unpaid. Seal the calculation.
 
-**[ ] 26. Mandates.** Per property: start, end, commission, exclusive yes/no. Warn at 60 and 30 days.
+**[x] 26. Mandates.** Per property: start, end, commission, exclusive yes/no. Warn at 60 and 30 days.
+
+**[ ] 26a. Split view for tools.** Apply the split layout to Leads, Viewings, Applications, Offers, Holding fees, Commissions, Mandates and Leases. Details now shown in a pop-up sheet open in the right pane on PC.
+Pass: at 1280px, picking an item keeps the list; at 380px it works as before.
 
 **[ ] 27. Lead temperature.** Hot, Warm or Cold from days since last contact, viewings attended and application progress. Show the reasons.
 
@@ -247,24 +252,25 @@ Pass: selecting 3 gives a 3-person queue.
 
 ---
 
-## Phase J: Atlas Studio (Adobe-style workspace)
-**Build order:** 2, 3, 4, then J1–J8, then 5 onwards. Steps 7–14 are built inside this workspace, not separately.
+## Phase J: Atlas Studio (split-layout tools)
+**Build order:** after step 88. Steps 89–96 need a server and wait for approval. Steps already done stay as they are.
 
-**Rules for J steps (these override "keep the current style"):**
-- Screens 1000px and wider only; phones keep the current layout.
+**Rules for J steps:**
+- Same light style and split layout as the rest of the app. No dark workspace.
+- Screens 1000px and wider only; phones keep the simple layout.
 - Put Studio code in `studio.js` and `studio.css` in `docs/landlord/` and `docs/agent/`, loaded by `index.html`; grep those files the same way.
-- Dark workspace: background #1e1e1e, panels #252526, borders #3a3a3a, text #e6e6e6, accent #3b82f6. 12–13px text, 4px spacing grid, plain inline SVG icons.
+- Each studio: its list (projects, templates or records) on the left, the canvas or editor on the right. Tools sit in a bar above the work area.
 - Every tool has an icon, tooltip with shortcut, pressed state and a working action. No dead or "coming soon" buttons.
 
 ### Shell
-**[ ] J1. Frame.** Top menu bar (File, Edit, View, Tools, Window, Help), left tool rail (48px), options bar, centre canvas, right panel dock, bottom status bar (records, last saved). Studio switcher: Manage, Design, Plan, Document, Data, Automate. Show a studio only once built.
-**[ ] J2. Menus and commands.** One command list `{id,label,icon,shortcut,enabled(),run()}` feeds menus, rail, right-click and Ctrl+K.
-**[ ] J3. Panels.** Properties, History, Assets, Notes: dock, collapse, resize, reorder as tabs; layout saved.
+**[ ] J1. Frame.** Split layout: studio switcher and list on the left (Manage, Design, Plan, Document, Data, Automate), work area on the right with a tool bar above it. Show a studio only once built.
+**[ ] J2. Menus and commands.** One command list `{id,label,icon,shortcut,enabled(),run()}` feeds menus, tool bar, right-click and Ctrl+K.
+**[ ] J3. Panels.** Properties, History, Assets, Notes as tabs in the existing third pane; collapsible; layout saved.
 **[ ] J4. Document tabs.** Several records open at once; close, reorder, restore after reload.
 **[ ] J5. Workspaces.** Presets Collections, Leasing, Marketing, Maintenance, plus "Save mine" and "Reset".
 **[ ] J6. Undo and redo.** Ctrl+Z / Ctrl+Shift+Z for edits and editors, 50 levels. Sealed records cannot be undone.
 **[ ] J7. Inspector.** Selecting anything shows editable fields in Properties; several items show shared fields only.
-**[ ] J8. Manage studio.** Portfolio tree (property, unit, tenant), table or board in the centre, inspector right.
+**[ ] J8. Manage studio.** Portfolio tree (property, unit, tenant) on the left; table, board or details on the right.
 
 ### Design Studio (posters and social images)
 **[ ] J9. Canvas.** Artboards A4, square, status; zoom 10–400%, pan, rulers.
