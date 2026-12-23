@@ -134,9 +134,42 @@ button,a,.row{touch-action:manipulation;-webkit-user-select:none;user-select:non
 @media(min-width:1200px){body.three #rail{display:block;position:fixed;z-index:3;top:0;right:0;bottom:0;width:var(--wr,300px);padding:16px;overflow-y:auto;background:var(--bg);border-left:.5px solid var(--line)}body.three #rtog{display:grid}body.three #push{right:var(--wr,300px)}body.three #dr{display:block;position:fixed;top:0;bottom:0;right:calc(var(--wr,300px) - 4px);width:8px;cursor:col-resize;z-index:5;touch-action:none}body.three.rail0 #rail{width:36px;padding:8px 4px}body.three.rail0 #push{right:36px}body.three.rail0 #dr{display:none}body.rail0 .rbody{display:none}#rail .rtop{display:flex;justify-content:flex-end;margin-bottom:8px}#rail h3{font-size:17px;margin-bottom:2px}}
 #ck{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);display:none}#ck.on{display:block}#ck .box{width:min(560px,calc(100% - 24px));margin:12vh auto 0;background:var(--card);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3),inset 0 0 0 .5px var(--line);overflow:hidden}#ck input{width:100%;height:52px;padding:0 18px;font-size:17px;background:transparent;border:0;border-bottom:.5px solid var(--line);color:var(--ink);outline:0}#ck .r{display:flex;justify-content:space-between;gap:10px;padding:10px 18px;cursor:pointer}#ck .r.on{background:var(--fill)}#ck .r b{font-weight:600}#ck .r small{display:block;color:var(--sub);font-size:13px}#ck .r i{font-style:normal;color:var(--sub);font-size:12px;align-self:center}#ck .no{padding:14px 18px;color:var(--sub)}
 .screen>.tbw{max-width:none}.tbw{overflow-x:auto;background:var(--card);border-radius:14px;box-shadow:inset 0 0 0 .5px var(--line);margin-top:10px}.tb{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}.tb th{position:sticky;top:0;text-align:left;padding:10px 12px;font-weight:600;cursor:pointer;border-bottom:.5px solid var(--line);background:var(--card)}.tb td{padding:10px 12px;border-bottom:.5px solid var(--line)}.tb tr[data-tbrow]{cursor:pointer}.tb tr[data-tbrow]:hover td{background:var(--fill)}.tb .n{text-align:right}.tb .neg{color:#C62828}.tbbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.tbbar select,.tbbar input[type=text]{height:36px;border-radius:10px;background:var(--fill);padding:0 10px;font-size:14px;color:var(--ink);border:0}.tbbar label{font-size:13px;display:flex;gap:4px;align-items:center}.tbbar .chip{height:32px;padding:0 12px;border-radius:99px;background:var(--fill);font-size:13px}
+/* brush polish: touch glint, spring press, sheet drag */
+#tabs::after,.btn::after,.back::after,.act::after,.qa button::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(90px circle at var(--x,50%) var(--y,0),rgba(255,255,255,.4),transparent 70%)}
+.btn,.back,.act,.qa button{position:relative}
+#tabs:active::after,.btn:active::after,.back:active::after,.act:active::after,.qa button:active::after{opacity:1}
+@media(hover:hover){#tabs:hover::after,.btn:hover::after,.back:hover::after,.act:hover::after,.qa button:hover::after{opacity:.7}}
+.btn,.back,.act,.qa button{transition:transform .45s cubic-bezier(.22,1.35,.36,1),opacity .2s,filter .2s}
+.btn:active,.back:active,.act:active,.qa button:active{transform:scale(.95);filter:brightness(1.08);transition-duration:.12s}
+#sheet{overscroll-behavior:contain}#sheet u{position:relative;touch-action:none;cursor:grab}#sheet u::before{content:'';position:absolute;inset:-12px -140px}
 </style><style>.pb{display:flex;flex-direction:column;gap:14px;padding:8px 0}.pb h4{margin:0 0 6px;color:var(--sub)}.pc{display:flex;align-items:center;gap:8px;padding:10px;margin-bottom:8px;border:1px solid var(--line);border-radius:14px}.pc>button:first-child{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}.pc small{display:block;color:var(--sub)}.pc .mv{color:var(--tint);font-weight:600;padding:8px}
 @media(min-width:1000px){.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.pb section{min-height:200px;border:1px dashed var(--line);border-radius:14px;padding:8px}.pc{flex-direction:column;align-items:stretch;cursor:grab}}</style></head><body>
 <main id="root" class="screen"></main><section id="push" class="screen"></section><section id="rail"></section><div id="dl"></div><div id="dr"></div><div id="tabs"></div><div id="scrim"></div><div id="sheet" role="dialog" aria-modal="true"><u></u><div class="inner"></div><button class="btn plain" data-close>Close</button></div><div id="toast" role="status"></div>
+<style id="liquid">
+:root{--lg:rgba(255,255,255,.34);--r1:rgba(255,255,255,.95);--r2:rgba(255,255,255,.5);--spring:linear(0.000,0.089,0.287,0.514,0.720,0.881,0.990,1.053,1.080,1.082,1.070,1.052,1.033,1.017,1.006,0.998,0.994,0.993,0.993,0.995,0.996,0.998,0.999,1.000,1.000,1.001,1.001,1.001,1.000,1.000,1)}
+:root[data-theme=dark]{--lg:rgba(40,40,48,.45);--r1:rgba(255,255,255,.34);--r2:rgba(255,255,255,.12)}@media(prefers-color-scheme:dark){:root[data-theme=auto]{--lg:rgba(40,40,48,.45);--r1:rgba(255,255,255,.34);--r2:rgba(255,255,255,.12)}}
+/* content stays solid so the glass has something sharp to bend */
+.list,.stats div,.chart{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+/* clear glass on controls only */
+#tabs,.back,.act.me,#toast{background:var(--lg);-webkit-backdrop-filter:blur(3px) saturate(180%);backdrop-filter:blur(3px) saturate(180%);box-shadow:inset 1px 1px 1px var(--r1),inset -1px -1px 1px var(--r2),inset 0 0 14px var(--r2),0 10px 30px rgba(0,0,0,.16)}
+#toast{-webkit-backdrop-filter:blur(10px) saturate(180%);backdrop-filter:blur(10px) saturate(180%)}
+nav.s{background:linear-gradient(var(--bg) 35%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+#sheet{background:color-mix(in srgb,var(--card) 76%,transparent);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);box-shadow:inset 0 1px 1px var(--r1),0 -4px 40px rgba(0,0,0,.18);transition:transform .6s var(--spring),visibility .6s}
+#tabs{touch-action:none;transition:bottom .4s,scale .6s var(--spring),translate .6s var(--spring)}
+body.mini #tabs{scale:.86;translate:0 7px}
+#tabs a{z-index:1;-webkit-user-drag:none}#tabs a:active{transform:none}
+#pill{transform:none!important;transition:background .2s,box-shadow .2s;pointer-events:none}
+#pill.lift{z-index:2;background:rgba(255,255,255,.06);box-shadow:inset 1px 1px 2px var(--r1),inset -1px -1px 2px var(--r1),inset 0 0 10px var(--r2),0 8px 22px rgba(0,0,0,.2)}
+.btn,.back,.act,.qa button{transition:scale .6s var(--spring),filter .25s}
+.btn:active,.back:active,.act:active,.qa button:active{transform:none;transition-duration:.15s}
+.back:active,.act:active{scale:1.14}.btn:active{scale:.97}.qa button:active{scale:.93}
+/* polish: no desktop scrollbars, lighter Tenants controls */
+html,.screen,#sheet,#rail{scrollbar-width:none}.screen::-webkit-scrollbar,#sheet::-webkit-scrollbar,#rail::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
+.btn.link[href="#table"]{width:max-content;height:36px;line-height:36px;margin:0 0 0 auto;padding:0 16px;font-size:14px;font-weight:600;color:var(--tint);background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 16px -8px rgba(40,36,110,.25)}
+.stats b{font-size:clamp(18px,5.4vw,23px);white-space:nowrap}h2{font-size:20px;padding-top:24px}h2 .n{margin-left:8px;font-size:15px;font-weight:600;color:var(--sub)}
+.search{background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238a8a90' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='5.5'/%3E%3Cpath d='m12 12 4 4'/%3E%3C/svg%3E") no-repeat 15px 50%;padding-left:42px}
+@media(prefers-reduced-transparency:reduce){#tabs,.back,.act.me,#sheet,#toast{background:var(--card);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+</style>
 <script>
 const $=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -482,7 +515,7 @@ function board(p){const R=D.units.filter(x=>x.property==p.id);if(R.length)return
 const tile=T.map(t=>`<a class="ut ${ustate(t)}" href="#${t.id}"><b>${esc(t.unit)}</b><small>${esc(t.name.split(' ')[0])}</small></a>`).join('')+Array(Math.min(v,40)).fill(`<button class="ut vac" data-do="new:listing:${p.id}"><b>Vacant</b><small>List it</small></button>`).join('')+(u>6?`<button class="ut free" style="grid-column:1/-1;min-height:52px;flex-direction:row;gap:8px" data-do="new:tenant:${p.id}"><b>+</b><small>Add the other ${u} units</small></button>`:Array(u).fill(`<button class="ut free" data-do="new:tenant:${p.id}"><b>+</b><small>Add tenant</small></button>`).join(''));
 return`<div class="bd">${tile||'<p class="foot">No units yet.</p>'}</div><div class="lg"><span><i style="--c:#34C759"></i>Up to date ${c.ok}</span><span><i style="--c:#FF3B30"></i>Behind ${c.late}</span><span><i style="--c:#FF9F0A"></i>Lease ending ${c.ending}</span><span><i style="--c:var(--tint)"></i>Vacant ${v}</span>${u?`<span><i style="--c:var(--line)"></i>Not added ${u}</span>`:''}</div>`}
 const tdocs=t=>D.documents.filter(d=>{const w=(d.who||'').toLowerCase(),[a,b]=w.split(', '),pn=pname(t.property).toLowerCase(),u=String(t.unit).toLowerCase();return w.includes(t.name.toLowerCase())||w==pn+' '+u||(b==u&&pn.startsWith(a))});
-const tgroups=()=>{const T=D.tenants.filter(t=>filter==1?left(t.leaseEnd)<=60:filter==2?t.score<60:1);if(!T.length)return list([],'No tenants match.');return D.properties.map(p=>{const g=T.filter(t=>t.property==p.id).sort(byUnit);return g.length?`<h2>${esc(p.name)} · ${g.length}</h2>`+list(g.map(tRow)):''}).join('')};
+const tgroups=()=>{const T=D.tenants.filter(t=>filter==1?left(t.leaseEnd)<=60:filter==2?t.score<60:1);if(!T.length)return list([],'No tenants match.');return D.properties.map(p=>{const g=T.filter(t=>t.property==p.id).sort(byUnit);return g.length?`<h2>${esc(p.name)}<span class="n">${g.length}</span></h2>`+list(g.map(tRow)):''}).join('')};
 const t360=t=>{const id=t.id,[st,k]=t.arrears>0?['Owes '+ksh(t.arrears),'red']:left(t.leaseEnd)<=60?['Lease ends in '+left(t.leaseEnd)+' days','amber']:['Up to date','tint'],I=(l,v)=>({t:l,v:v||'Not added'}),tl=D.ledger.filter(e=>e.tenant==id).slice(0,5);
 return`<div class="pf"><span class="av big">${ini(t.name)}</span><b>${esc(t.name)}</b><p>Unit ${esc(t.unit)} · ${esc(pname(t.property))}</p><em class="tag" style="color:var(--${k})">${st}</em></div>`
 +`<div class="qa">${[['Call','call:'+id,'phone'],['WhatsApp','wa:'+id,'chat'],['Request','stk:'+id,'card'],['Pay','new:payment:'+id,'plus']].map(([l,d,i])=>`<button data-do="${d}"><span>${icon(i,20)}</span>${l}</button>`).join('')}</div>`
@@ -822,6 +855,43 @@ addEventListener('change',e=>{const i=e.target.dataset.mp;if(i!==undefined){MP[i
 let sx=null;$('#push').ontouchstart=e=>sx=e.touches[0].clientX<30?e.touches[0].clientX:null;$('#push').ontouchend=e=>{if(sx!==null&&e.changedTouches[0].clientX-sx>80)location.hash=tab};
 try{if(!AGM&&!localStorage.getItem('atlas-region'))setTimeout(regAsk,700)}catch(e){}
 store.watch(d=>{D=d;if(AGM&&!d.agentInfo&&!agAsked){agAsked=1;setTimeout(agJoin,400)}route(true);if(!stkSweep.on){stkSweep.on=1;setTimeout(stkSweep,1200)}clearTimeout(sched.t);sched.t=setTimeout(sched,800);clearTimeout(gsweep.t);gsweep.t=setTimeout(gsweep,500)});
+// liquid glass: glint, spring lens, refraction, sheet
+function glint(e){const el=e.target.closest&&e.target.closest('#tabs,.btn,.back,.act,.qa button');if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')}
+addEventListener('pointerdown',glint,{passive:true});addEventListener('pointermove',glint,{passive:true});
+{const bar=$('#tabs'),pill=$('#pill'),links=[...bar.querySelectorAll('a')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let x=null,v=0,to=0,l=1,lv=0,held=false,drag=false,moved=false,sx=0,raf=0,last=0;
+const W=()=>(bar.offsetWidth-8)/links.length,cur=()=>Math.max(0,links.findIndex(a=>a.classList.contains('on')));
+function tick(t){const dt=Math.min(.032,(t-last)/1000||.016);last=t;const lt=held?1.28:1;
+for(let i=0;i<4;i++){const h=dt/4;v+=((to-x)*(drag?700:320)-v*(drag?40:23))*h;x+=v*h;lv+=((lt-l)*420-lv*20)*h;l+=lv*h}
+const s=Math.min(.4,Math.abs(v)/2200);pill.style.translate=x+'px 0';pill.style.scale=`${l*(1+s)} ${l*(1-s*.45)}`;
+pill.classList.toggle('lift',held||l>1.08);
+raf=Math.abs(to-x)+Math.abs(v)+Math.abs(lt-l)*100+Math.abs(lv)*100>.4?requestAnimationFrame(tick):0}
+const go=()=>{if(calm){x=to;v=0;pill.style.translate=x+'px 0';return}if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+const sync=()=>{if(drag)return;to=cur()*W();if(x===null){x=to;pill.style.translate=x+'px 0'}go()};
+new MutationObserver(sync).observe(bar,{subtree:true,attributeFilter:['class']});addEventListener('resize',()=>{x=null;sync()});sync();
+const at=e=>{const r=bar.getBoundingClientRect(),k=r.width/bar.offsetWidth,w=W();return Math.max(0,Math.min(w*(links.length-1),(e.clientX-r.left)/k-4-w/2))};
+bar.addEventListener('pointerdown',e=>{held=true;moved=drag=false;sx=e.clientX;document.body.classList.remove('mini');to=at(e);go()});
+bar.addEventListener('pointermove',e=>{if(!held)return;if(!drag&&Math.abs(e.clientX-sx)>6){drag=moved=true;bar.setPointerCapture(e.pointerId)}if(drag){to=at(e);go()}});
+const up=e=>{if(!held)return;held=false;if(drag){drag=false;if(e.type==='pointerup')location.hash=links[Math.round(to/W())].getAttribute('href');sync()}else if(e.type!=='pointerup')sync();go();setTimeout(sync,60)};
+bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up);addEventListener('pointerup',up);
+bar.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)}
+// tab bar tucks in while you scroll down
+{const seen=new WeakMap();document.addEventListener('scroll',e=>{const el=e.target;if(!el.classList||!el.classList.contains('screen'))return;const y=el.scrollTop,d=y-(seen.get(el)||0);if(Math.abs(d)<6)return;document.body.classList.toggle('mini',d>0&&y>40);seen.set(el,y)},true)}
+// real edge refraction (Chromium only, Safari cannot bend a backdrop)
+if(/Chrome\//.test(navigator.userAgent)){const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('width',0);svg.setAttribute('height',0);svg.style.position='absolute';document.body.appendChild(svg);
+const lens=(id,w,h,bz,sc)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h),R=Math.min(w,h)/2;
+for(let y=0;y<h;y++)for(let x=0;x<w;x++){const px=x+.5-w/2,py=y+.5-h/2,qx=Math.max(Math.abs(px)-(w/2-R),0),qy=Math.max(Math.abs(py)-(h/2-R),0),q=Math.hypot(qx,qy),d=R-q,m=d<bz?Math.pow(1-Math.max(d,0)/bz,2):0,nx=q?-Math.sign(px)*qx/q:0,ny=q?-Math.sign(py)*qy/q:0,i=(y*w+x)*4;im.data[i]=128+127*nx*m;im.data[i+1]=128+127*ny*m;im.data[i+2]=128;im.data[i+3]=255}
+g.putImageData(im,0,0);let f=svg.querySelector('#'+id);if(!f){f=document.createElementNS(NS,'filter');f.id=id;svg.appendChild(f)}
+f.setAttribute('color-interpolation-filters','sRGB');f.innerHTML=`<feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G"/>`};
+const st=document.createElement('style');document.head.appendChild(st);
+const build=()=>{const b=$('#tabs'),p=$('#pill');if(!b.offsetWidth)return;lens('lg-bar',b.offsetWidth,b.offsetHeight,22,44);lens('lg-dot',44,44,14,26);lens('lg-pill',p.offsetWidth,p.offsetHeight,12,14);
+st.textContent='#tabs{backdrop-filter:url(#lg-bar) blur(3px) saturate(180%)}.back,.act.me{backdrop-filter:url(#lg-dot) blur(3px) saturate(180%)}#pill.lift{backdrop-filter:url(#lg-pill) saturate(150%)}'};
+build();addEventListener('resize',build)}
+{const s=$('#sheet');let y0=null,dy=0,py=0,pt=0,vy=0;
+s.addEventListener('pointerdown',e=>{if(e.target.tagName!=='U')return;y0=py=e.clientY;pt=e.timeStamp;dy=vy=0;s.setPointerCapture(e.pointerId);s.style.transition='none'});
+s.addEventListener('pointermove',e=>{if(y0===null)return;dy=e.clientY-y0;vy=(e.clientY-py)/Math.max(1,e.timeStamp-pt);py=e.clientY;pt=e.timeStamp;s.style.transform=`translateY(${dy>0?dy:-Math.sqrt(-dy)*2}px)`});
+const end=e=>{if(y0===null)return;y0=null;s.style.transition=s.style.transform='';if(e.type==='pointerup'&&(dy>110||(dy>30&&vy>.5)))shut()};
+s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end)}
 </script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
