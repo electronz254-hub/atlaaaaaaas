@@ -1045,4 +1045,93 @@ onSnapshot(doc(db,'workspaces',ws,'agents',aid),s=>{if(!s.exists())return;const 
 CS.filter(c=>c!='notices').forEach(c=>store.prune(c,r=>P.includes(pid(c,r))||(c=='chat'&&r._a==aid)));
 if(!P.length)return;const R=c=>collection(db,'workspaces',ws,c);
 CS.filter(c=>c!='notices').forEach(c=>subs.push(feed(c,c=='properties'?query(R(c),where('id','in',P)):c=='chat'?query(R(c),where('_a','==',aid)):query(R(c),where('_p','in',P)))))})})();
-</script></body></html>
+</script><script>
+/* Atlas Lab: ask, forecast, x-ray. All runs on this device. */
+(()=>{
+const mk=n=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-n);return d.toISOString().slice(0,7)};
+const paid=(t,m)=>sum(D.payments.filter(p=>p.tenant==t.id&&(p.at||'').startsWith(m)),'amount');
+const low=s=>String(s||'').toLowerCase();
+let q='',ans='',todo=null,sim={rise:0,leave:30,gap:2,p:85,bill:0},xp='',xm=0,pick='';
+const who=s=>{const w=low(s).split(/[^a-z']+/);const hit=D.tenants.filter(t=>low(t.name).split(' ').some(n=>n.length>2&&w.includes(n)));const full=hit.filter(t=>low(s).includes(low(t.name)));return full.length?full:hit};
+const person=(t,v,m)=>`<div class="lr"><span>${esc(t.name)} <small>${esc(pname(t.property))} ${esc(t.unit)}</small></span><b>${v}</b><a href="${wa(t,m)}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+function ask(text){
+ q=text;todo=null;const s=low(text).replace(/(\d),(?=\d{3})/g,'$1');
+ const nums=(s.match(/\b\d+(\.\d+)?k?\b/g)||[]).map(x=>parseFloat(x)*(x.endsWith('k')?1000:1));
+ const names=who(s);
+ if(/\b(paid|amelipa|ametuma|sent)\b/.test(s)&&!/who|nani|not|haja/.test(s)){
+  const code=(text.toUpperCase().match(/\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)[A-Z0-9]{10}\b/)||[''])[0];
+  if(names.length!=1||!nums[0])return ans=names.length>1?'More than one tenant matches. Type the full name.':'Say who and how much, like "Asha paid 8000".';
+  if(code&&D.payments.some(p=>p.code==code))return ans='That M-Pesa code is already recorded.';
+  todo={type:'pay',t:names[0].id,amount:Math.round(nums[0]),code};
+  return ans=`Record ${ksh(todo.amount)} from <b>${esc(names[0].name)}</b>${code?' ('+code+')':''}?<p><button class="btn" data-lab="yes">Record payment</button></p><small>Confirm the money in your M-Pesa statement.</small>`}
+ if(/who owes|arrears|unpaid|hajalipa|anadaiwa|deni/.test(s)){
+  const a=D.tenants.filter(t=>t.arrears>(nums[0]||0)).sort((a,b)=>b.arrears-a.arrears);
+  return ans=a.length?`<b>${a.length} owe ${ksh(sum(a,'arrears'))}</b>`+a.map(t=>person(t,ksh(t.arrears),`Hello ${t.name}, your rent balance is ${ksh(t.arrears)}. Kindly clear it. Thank you.`)).join(''):'Nobody matches. All clear.'}
+ if(/lease|expir|ending|mkataba/.test(s)){
+  const n=nums[0]||60,a=D.tenants.filter(t=>t.leaseEnd&&left(t.leaseEnd)<=n);
+  return ans=a.length?a.map(t=>person(t,left(t.leaseEnd)+' days',`Hello ${t.name}, your lease ends on ${t.leaseEnd}. Would you like to renew?`)).join(''):`No leases end in ${n} days.`}
+ if(/vacant|empty|tupu/.test(s)){
+  const a=(D.units||[]).filter(u=>!D.tenants.some(t=>t.property==u.property&&ukey(t.unit)==ukey(u.label)));
+  return ans=a.length?`<b>${a.length} empty, ${ksh(sum(a,'rent'))} a month not coming in</b>`+a.map(u=>`<div class="lr"><span>${esc(pname(u.property))} ${esc(u.label)}</span><b>${ksh(u.rent)}</b></div>`).join(''):'No empty units on record.'}
+ if(/leak|broken|repair|fix|blocked|imeharibika|inavuja/.test(s)){
+  const u=(D.units||[]).filter(u=>s.split(/[^a-z0-9]+/).includes(low(u.label))&&(D.properties.length<2||s.includes(low(pname(u.property)))));
+  const t=names[0],at=t?{property:t.property,unit:t.unit}:u.length==1?{property:u[0].property,unit:u[0].label}:null;
+  if(!at)return ans='Which unit? Add the tenant name, or the property and unit.';
+  todo={type:'job',...at,title:text,trade:/leak|vuja|blocked|tap|sink/.test(s)?'Plumbing':/light|socket|power/.test(s)?'Electrical':'Maintenance'};
+  return ans=`Open a ${todo.trade} job at <b>${esc(pname(at.property))} ${esc(at.unit)}</b>?<p><button class="btn" data-lab="yes">Open job</button></p>`}
+ ans='Try: "who owes more than 5000", "Asha paid 8000", "leases ending in 30 days", "vacant units", "leaking sink A3".'}
+async function yes(){
+ const x=todo;todo=null;if(!x)return;
+ if(x.type=='pay'){const t=get('tenants',x.t);
+  await store.add('payments',{tenant:t.id,amount:x.amount,code:x.code,at:day(0),via:x.code?'M-Pesa':'Manual'});
+  await store.update('tenants',t.id,{arrears:Math.max(0,(t.arrears||0)-x.amount)});
+  await seal('Payment',t.id,`${t.name} paid ${ksh(x.amount)} on ${day(0)}`);ans='Payment recorded and sealed.'}
+ else{await store.add('tickets',{title:x.title,property:x.property,unit:x.unit,trade:x.trade,status:'Requested',made:Date.now()});ans='Job opened.'}
+ route()}
+function run(){
+ const T=D.tenants;if(!T.length)return '<p>Add tenants first.</p>';
+ const P=T.map(t=>{const has=D.payments.filter(p=>p.tenant==t.id&&p.at).map(p=>p.at.slice(0,7));
+  const first=has.sort()[0];let n=0,h=0;for(let i=1;i<=6;i++){const m=mk(i);if(first&&m>=first){n++;if(has.includes(m))h++}}
+  return{rent:+t.rent||0,p:n>=3?h/n:sim.p/100,known:n>=3,end:t.leaseEnd?Math.max(0,Math.ceil(left(t.leaseEnd)/30)):99}});
+ const M=Array.from({length:12},()=>[]),Y=[];
+ for(let r=0;r<1500;r++){let tot=0;const month=Array(12).fill(0);
+  P.forEach(x=>{let out=0;for(let m=0;m<12;m++){if(m==x.end&&Math.random()<sim.leave/100)out=sim.gap;if(out>0){out--;continue}if(Math.random()<x.p)month[m]+=x.rent*(1+sim.rise/100)}});
+  month.forEach((v,m)=>{M[m].push(v);tot+=v});Y.push(tot)}
+ const pc=(a,k)=>a.sort((a,b)=>a-b)[Math.floor(k*(a.length-1))];
+ const B=M.map(a=>[pc(a,.1),pc(a,.5),pc(a,.9)]),top=Math.max(...B.map(b=>b[2]))||1;
+ const X=i=>10+i*580/11,Yv=v=>190-v/top*170,line=k=>B.map((b,i)=>X(i)+','+Yv(b[k])).join(' ');
+ const risk=sim.bill?M.reduce((s,a)=>s+a.filter(v=>v<sim.bill).length/a.length,0):0;
+ return `<div class="big">${ksh(pc(Y,.5))}<small>middle result for the next 12 months</small></div>
+ <p>Bad year: <b>${ksh(pc(Y,.1))}</b>. Good year: <b>${ksh(pc(Y,.9))}</b>.</p>
+ <svg viewBox="0 0 600 200" role="img" aria-label="Monthly range"><polygon fill="#2dd4bf33" points="${line(2)} ${line(0).split(' ').reverse().join(' ')}"/><polyline fill="none" stroke="#2dd4bf" stroke-width="3" points="${line(1)}"/>${sim.bill&&sim.bill<=top?`<line x1="10" x2="590" y1="${Yv(sim.bill)}" y2="${Yv(sim.bill)}" stroke="#fbbf24" stroke-dasharray="6"/>`:''}</svg>
+ ${sim.bill?`<p>Expect about <b>${risk.toFixed(1)}</b> months out of 12 below your ${ksh(sim.bill)} bills.</p>`:''}
+ <small>1,500 simulated years. ${P.filter(x=>x.known).length} of ${P.length} tenants use their own payment history; the rest use your guess. An estimate, not a promise.</small>`}
+const slider=(k,label,min,max,unit)=>`<label>${label}: <b id="v-${k}">${sim[k]}${unit}</b><input type="range" data-sim="${k}" data-u="${unit}" min="${min}" max="${max}" value="${sim[k]}"></label>`;
+function xray(){
+ const p=get('properties',xp)||D.properties[0];if(!p)return '<p>Add a property first.</p>';xp=p.id;
+ const m=mk(xm),U=(D.units||[]).filter(u=>u.property==p.id).sort((a,b)=>a.label.localeCompare(b.label,0,{numeric:true}));
+ if(!U.length)return '<p>Add units to this property first.</p>';
+ const W=4,rows=Math.ceil(U.length/W),H=rows*56+40;let due=0,got=0,info='Tap a unit.';
+ const cubes=U.map((u,i)=>{const t=D.tenants.find(t=>t.property==p.id&&ukey(t.unit)==ukey(u.label)),v=t?paid(t,m):0;
+  if(t){due+=+t.rent;got+=Math.min(v,t.rent)}
+  const c=!t?'#475569':v>=t.rent?'#10b981':v>0?'#f59e0b':'#ef4444',x=10+(i%W)*80,y=H-60-Math.floor(i/W)*56;
+  if(pick==u.id)info=t?person(t,ksh(v)+' of '+ksh(t.rent),`Hello ${t.name}, about your rent for ${m}.`):esc(u.label)+' has no current tenant.';
+  return `<g data-lab="pick:${u.id}" tabindex="0" style="cursor:pointer"><path fill="${c}" d="M${x} ${y}h70v46h-70z"/><path fill="${c}" opacity=".7" d="M${x} ${y}l14-10h70l-14 10z"/><path fill="${c}" opacity=".45" d="M${x+70} ${y}l14-10v46l-14 10z"/><text x="${x+35}" y="${y+28}" text-anchor="middle" fill="#fff" font-weight="700" ${pick==u.id?'text-decoration="underline"':''}>${esc(u.label)}</text></g>`}).join('');
+ return `<p><b>${m}</b>: ${ksh(got)} in, ${ksh(due-got)} short</p><svg viewBox="0 0 345 ${H}" style="max-width:520px">${cubes}</svg><div>${info}</div><small>Green paid, amber part, red nothing recorded, grey empty. Past months use today’s tenants and rents.</small>`}
+const box=h=>`<div class="lab">${h}</div>`;
+V.ask=()=>['Ask Atlas',box(`<p>Type or speak, in English or a little Swahili.</p><form id="askf"><input id="askq" value="${esc(q)}" placeholder="Who owes more than 5000?" autocomplete="off"><button class="btn">Ask</button>${window.SpeechRecognition||window.webkitSpeechRecognition?'<button type="button" class="btn" data-lab="mic">Speak</button>':''}</form><div aria-live="polite">${ans}</div><small>Speaking may send audio to your browser maker to turn it into text. Typing stays on this device.</small>`)];
+V.future=()=>['Future Simulator',box(slider('rise','Rent change',-20,30,'%')+slider('leave','Chance a tenant leaves at lease end',0,100,'%')+slider('gap','Months empty after leaving',0,6,'')+slider('p','Your guess: on-time chance with no history',40,100,'%')+`<label>Monthly bills to cover (${CUR})<input type="number" data-sim="bill" value="${sim.bill||''}"></label><div id="simout">${run()}</div>`)];
+V.xray=()=>{const body=xray();return['Building X-ray',box(`<select data-x="p">${D.properties.map(p=>`<option value="${p.id}" ${p.id==xp?'selected':''}>${esc(p.name)}</option>`).join('')}</select><label>Time travel: months back<input type="range" data-x="m" min="0" max="11" value="${xm}"></label>${body}`)]};
+GR.unshift(['lab','Atlas Lab','Ask, simulate and see inside buildings','building','#0F9B8E',['ask','future','xray']]);
+V.lab=()=>['Atlas Lab',list([['ask','Ask Atlas','Run your rentals by typing or talking'],['future','Future Simulator','Test a rent change before you make it'],['xray','Building X-ray','See who paid, unit by unit, over time']].map(([h,t,d])=>({h,i:'building',c:'#0F9B8E',t,d})))];
+const home=V.home;V.home=()=>{const r=home();return[r[0],`<a class="lab labgo" href="#ask"><b>Ask Atlas</b><span>"Who hasn't paid?"</span></a><p><a href="#future">Future Simulator</a> &nbsp; <a href="#xray">Building X-ray</a></p>`+r[1]]};
+document.addEventListener('submit',e=>{if(e.target.id=='askf'){e.preventDefault();e.stopImmediatePropagation();ask($('#askq').value);route()}},true);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-lab]');if(!a)return;const[k,v]=a.dataset.lab.split(':');
+ if(k=='yes'){a.disabled=true;yes()}else if(k=='pick'){pick=v;route()}else if(k=='mic'){const r=new(window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='en-KE';r.onresult=e=>{ask(e.results[0][0].transcript);route()};r.onerror=()=>toast('Could not hear you');r.start();toast('Listening')}});
+document.addEventListener('input',e=>{const k=e.target.dataset.sim;if(!k)return;sim[k]=+e.target.value;const l=document.getElementById('v-'+k);if(l)l.textContent=sim[k]+e.target.dataset.u;document.getElementById('simout').innerHTML=run()});
+document.addEventListener('change',e=>{const k=e.target.dataset.x;if(!k)return;if(k=='p'){xp=e.target.value;pick=''}else xm=+e.target.value;route()});
+route();
+})();
+</script>
+<style>.lab{background:#0b1f33;color:#e6f6f4;border-radius:20px;padding:20px;display:block}.lab small{display:block;opacity:.75;margin-top:10px}.lab label{display:block;margin:10px 0;color:#e6f6f4!important}.lab input,.lab select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:0;font:inherit;background:#fff;color:#111}.lab input[type=range]{padding:0;background:none;accent-color:#2dd4bf}.lab svg{width:100%;height:auto}.lab a{color:#5eead4}.lab form{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.lab form input{flex:1 1 200px;width:auto}.lr{display:flex;gap:12px;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff22}.lr span{flex:1}.big{font-size:2rem;font-weight:800}.big small{font-size:.8rem;font-weight:400}.labgo{display:flex;justify-content:space-between;text-decoration:none}</style>
+</body></html>
