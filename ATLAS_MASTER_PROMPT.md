@@ -144,7 +144,7 @@ Pass: at 1280px, picking an item keeps the list; at 380px it works as before.
 **[ ] 27. Lead temperature.** Hot, Warm or Cold from days since last contact, viewings attended and application progress. Show the reasons.
 
 ### Phase D: Inventory and operations
-**[ ] 28. Assets.** Per unit: name, category, condition (New, Good, Fair, Broken), serial, warranty end, cost, date.
+**[x] 28. Assets.** Per unit: name, category, condition (New, Good, Fair, Broken), serial, warranty end, cost, date.
 
 **[ ] 29. Photos.** Camera or upload for assets and units; resize to 1000px JPEG; date each one; warn when storage is nearly full.
 
