@@ -174,17 +174,17 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 
 **[ ] 30. Move-in and move-out.** Checklist per unit's assets, compared side by side; a changed item can create a deduction with one tap. Seal both inspections.
 
-**[ ] 31. Keys.** Key label, holder, phone, out date, due date, returned date. Overdue shown in red. Sealed.
+**[x] 31. Keys.** Key label, holder, phone, out date, due date, returned date. Overdue shown in red. Sealed.
 
-**[ ] 32. Preventive maintenance.** Task, asset, every N months, next date. Creates one ticket when due, on app open.
+**[x] 32. Preventive maintenance.** Task, asset, every N months, next date. Creates one ticket when due, on app open.
 
 **[ ] 33. Vendors.** Name, trade, phone; jobs, average rating, average days and cost, calculated from linked tickets.
 
 **[ ] 34. Stock.** Item, quantity, reorder level, used-on-ticket. Low-stock alert.
 
-**[ ] 35. Vacancy view.** Units empty now and leases ending within 30, 60 and 90 days.
+**[x] 35. Vacancy view.** Units empty now and leases ending within 30, 60 and 90 days.
 
-**[ ] 36. Deposit ledger.** Held, deducted, refunded per tenant; total owed back to tenants shown apart from income.
+**[x] 36. Deposit ledger.** Held, deducted, refunded per tenant; total owed back to tenants shown apart from income.
 
 **[ ] 37. Management invoice.** Monthly, per property: rent collected × fee %, plus listed charges. Numbered download.
 
@@ -219,7 +219,7 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 **[ ] 51. Report builder.** Choose data, group by, sum or count, date range, CSV export.
 
 ### Phase G: Protection
-**[ ] 52. Backup.** Password-encrypted export and restore with a preview; log every export.
+**[x] 52. Backup.** Password-encrypted export and restore with a preview; log every export.
 
 **[ ] 53. Disputes.** Parties, issue, evidence links, outcome, dates; sealed.
 

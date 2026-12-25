@@ -942,6 +942,77 @@ let sx=null;$('#push').ontouchstart=e=>sx=!WIDE.matches&&e.touches[0].clientX<30
 try{if(!AGM&&!localStorage.getItem('atlas-region'))setTimeout(regAsk,700)}catch(e){}
 store.watch(d=>{D=d;if(AGM&&!d.agentInfo&&!agAsked){agAsked=1;setTimeout(agJoin,400)}route(true);if(!stkSweep.on){stkSweep.on=1;setTimeout(stkSweep,1200)}clearTimeout(sched.t);sched.t=setTimeout(sched,800);clearTimeout(gsweep.t);gsweep.t=setTimeout(gsweep,500)});
 </script>
+<style>
+.cc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.cc>a,.cc>div{background:var(--card);border-radius:20px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 8px 24px -12px rgba(0,0,0,.2)}
+.cc small{display:block;color:var(--sub)}.cc b{font-size:24px}.cc .w{grid-column:1/-1}
+</style>
+<script>
+(()=>{
+const D2=()=>store.all(),A=c=>D2()[c]||[];
+F.key=['keys',()=>[['label','Key label'],['holder','Holder'],['phone','Phone','tel'],['out','Out date','date'],['due','Due date','date']],{returned:''}];
+F.vendor=['vendors',()=>[['name','Name'],['trade','Trade',['Plumbing','Electrical','Security','Cleaning','Maintenance','Outdoor','Other']],['phone','Phone','tel']]];
+const months=()=>[5,4,3,2,1,0].map(i=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');return[d.toLocaleString('en',{month:'short'}),sum(A('payments').filter(x=>(x.at||'').startsWith(k)),'amount')]});
+const empty=()=>A('units').filter(u=>!A('tenants').some(t=>t.property==u.property&&String(t.unit).trim().toLowerCase()==String(u.label).trim().toLowerCase()));
+const ending=()=>A('tenants').filter(t=>t.leaseEnd&&left(t.leaseEnd)<=90).sort((a,b)=>left(a.leaseEnd)-left(b.leaseEnd));
+const late=k=>!k.returned&&k.due&&k.due<day(0);
+const card=(h,l,v)=>`<a href="#${h}"><small>${l}</small><b>${esc(String(v))}</b></a>`;
+function panel(){
+ const T=A('tenants'),m=months(),max=Math.max(1,...m.map(x=>x[1])),e=empty(),paid=T.filter(t=>!(t.arrears>0)).length;
+ const bars=m.map(([n,v],i)=>`<g><rect x="${i*50+10}" y="${90-v/max*75}" width="30" height="${v/max*75+2}" rx="5" fill="#4B45C6"><title>${esc(ksh(v))}</title></rect><text x="${i*50+25}" y="108" text-anchor="middle" font-size="11" fill="currentColor">${n}</text></g>`).join('');
+ return '<h2>Command center</h2><div class="cc">'+card('tenants','Total arrears',ksh(sum(T,'arrears')))+card('tenants','Paid up',T.length?Math.round(paid/T.length*100)+'%':'—')+card('watch','Empty units',e.length)+card('watch','Rent lost per month',ksh(sum(e,'rent')))+card('keys','Keys overdue',A('keys').filter(late).length)+card('vendors','Vendors',A('vendors').length)+`<div class="w"><small>Payments recorded, last 6 months</small><svg viewBox="0 0 310 112" style="width:100%;max-height:220px">${bars}</svg></div></div>`;
+}
+const home=V.home;V.home=()=>{const r=home();r[1]=panel()+r[1];return r};
+V.watch=()=>['Vacancy watch','<h2>Empty now</h2>'+list(empty().map(u=>({h:u.property,i:'doc',c:'#C77700',t:u.label,d:pname(u.property),v:ksh(u.rent)})),'No empty units.')+[30,60,90].map((n,i)=>'<h2>Leases ending within '+n+' days</h2>'+list(ending().filter(t=>{const l=left(t.leaseEnd);return l<=n&&(!i||l>n-30)}).map(t=>({h:t.id,i:'people',c:'#D70015',t:t.name,d:pname(t.property)+' · '+t.unit,v:t.leaseEnd})),'None.')).join('')];
+V.keys=()=>['Keys',list(A('keys').map(k=>({do:k.returned?'':'kret:'+k.id,i:'shield',c:late(k)?'#D70015':'#2E7D32',t:k.label+' · '+k.holder,d:(k.phone||'')+' · due '+(k.due||'—'),v:k.returned?'Returned '+k.returned:late(k)?'OVERDUE':'Tap to return',k:late(k)?'red':'tint'})),'No keys logged.')+btn('Log a key','new:key')];
+V.vendors=()=>['Vendors',list(A('vendors').map(v=>({do:'vcall:'+v.id,i:'wrench',c:'#3367D6',t:v.name,d:v.trade+' · '+(v.phone||''),v:'Call'})),'No vendors yet.')+btn('Add vendor','new:vendor')];
+const old=act;act=async el=>{const[a,b]=el.dataset.do.split(':');
+ if(a=='kret'){const k=A('keys').find(x=>x.id==b);await store.update('keys',b,{returned:day(0)});await seal('Key','',k.label+' returned by '+k.holder+' on '+day(0));return dispatchEvent(new HashChangeEvent('hashchange'))}
+ if(a=='vcall'){const v=A('vendors').find(x=>x.id==b);return location.href='tel:'+v.phone}
+ return old(el)};
+const mg=V.manage;if(mg)V.manage=()=>{const r=mg();r[1]+='<h2>Operations</h2>'+list([{h:'watch',i:'doc',t:'Vacancy watch',v:empty().length+' empty'},{h:'keys',i:'shield',t:'Keys',v:A('keys').filter(k=>!k.returned).length+' out'},{h:'vendors',i:'wrench',t:'Vendors',v:String(A('vendors').length)}]);return r};
+dispatchEvent(new HashChangeEvent('hashchange'));
+})();
+</script>
+<script>
+(()=>{
+const A=c=>store.all()[c]||[],redraw=()=>dispatchEvent(new HashChangeEvent('hashchange'));
+const inp=(id,ph,type='text')=>`<input id="${id}" type="${type}" placeholder="${ph}" aria-label="${ph}" style="width:100%;margin:6px 0;padding:12px;border-radius:12px;border:1px solid #8886;background:transparent;color:inherit">`;
+F.pm=['maint',()=>[['task','Task'],['property','Property',props()],['every','Every how many months','number'],['next','Next date','date']]];
+F.stock=['stock',()=>[['item','Item'],['qty','Quantity','number'],['level','Reorder level','number']]];
+const held=t=>(+t.deposit||0)-sum(A('depmoves').filter(m=>m.tenant==t.id),'amount');
+const low=()=>A('stock').filter(s=>+s.qty<=+s.level);
+async function runPM(){for(const m of A('maint').slice()){if(!m.next||m.next>day(0)||!(+m.every>0))continue;
+ const d=new Date(m.next+'T12:00');do d.setMonth(d.getMonth()+ +m.every);while(d.toISOString().slice(0,10)<=day(0));
+ await store.update('maint',m.id,{next:d.toISOString().slice(0,10)});
+ await store.add('tickets',{title:m.task,property:m.property,unit:'',trade:'Maintenance',status:'Assigned',made:Date.now()})}}
+V.deposits=()=>['Deposits',stats([['Owed back to tenants',ksh(A('tenants').reduce((n,t)=>n+held(t),0))],['Deducted or refunded',ksh(sum(A('depmoves'),'amount'))]])+'<p class="foot">Held for tenants. Not income.</p>'+list(A('tenants').filter(t=>+t.deposit>0).map(t=>({do:'dep:'+t.id,i:'card',c:'#2E7D32',t:t.name,d:pname(t.property)+' · '+t.unit,v:ksh(held(t))})),'No deposits recorded. Add one on a tenant.')];
+V.maint=()=>['Maintenance',list(A('maint').map(m=>({i:'wrench',c:'#3367D6',t:m.task,d:pname(m.property)+' · every '+m.every+' months',v:m.next})),'No schedules yet.')+btn('Add schedule','new:pm')];
+V.stock=()=>['Stock',list(A('stock').map(s=>({do:'stk:'+s.id,i:'doc',c:+s.qty<=+s.level?'#D70015':'#7552C8',t:s.item,d:'Reorder at '+s.level,v:s.qty+(+s.qty<=+s.level?' · LOW':'')})),'No items yet.')+btn('Add item','new:stock')];
+V.backup=()=>['Backup','<p class="foot">Password-encrypted copy of this device\'s data. A lost password cannot be recovered.</p>'+inp('bpw','Password, 8+ characters','password')+btn('Download backup','bexp')+'<h2>Restore</h2>'+inp('bfile','Backup file','file')+btn('Check file','bchk')+'<div id="bprev"></div>'];
+const enc=new TextEncoder(),b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const key=async(pw,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+let pending,armed;
+const old=act;act=async el=>{const[a,b,c]=el.dataset.do.split(':');
+ if(a=='dep'){const t=A('tenants').find(x=>x.id==b);return sheet(`<h3>${esc(t.name)}: ${ksh(held(t))} held</h3>${inp('damt','Amount','number')}${inp('dwhy','Reason')}${btn('Deduct','dsave:'+b+':Deducted')}${btn('Refund','dsave:'+b+':Refunded')}`)}
+ if(a=='dsave'){const t=A('tenants').find(x=>x.id==b),n=Math.round(+$('#damt').value),why=$('#dwhy').value.trim();if(!(n>0&&n<=held(t))||!why)return toast('Enter a reason and an amount up to '+ksh(held(t)));
+  await store.add('depmoves',{tenant:b,type:c,amount:n,reason:why,at:day(0)});await seal('Deposit',b,c+' '+ksh(n)+' for '+t.name+' on '+day(0)+': '+why);shut();return redraw()}
+ if(a=='stk'){const s=A('stock').find(x=>x.id==b);return sheet(`<h3>${esc(s.item)}: ${esc(s.qty)}</h3>${btn('Used 1','sq:'+b+':-1')}${btn('Added 1','sq:'+b+':1')}`)}
+ if(a=='sq'){const s=A('stock').find(x=>x.id==b);await store.update('stock',b,{qty:Math.max(0,+s.qty+ +c)});shut();return redraw()}
+ if(a=='bexp'){const pw=$('#bpw').value;if(pw.length<8)return toast('Use 8 or more characters');
+  await seal('Backup','','Backup exported on '+day(0));
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(pw,salt),enc.encode(JSON.stringify(store.all()))));
+  const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify({app:AGM?'agent':'landlord',s:b64(salt),i:b64(iv),d:b64(ct)})]));l.download='atlas-backup-'+day(0)+'.json';l.click();return}
+ if(a=='bchk'){pending=null;armed=0;try{const f=JSON.parse(await $('#bfile').files[0].text());if(f.app!=(AGM?'agent':'landlord'))return toast('This backup is from the other app');
+   pending=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(f.i)},await key($('#bpw').value,un(f.s)),un(f.d)));const d=JSON.parse(pending);
+   $('#bprev').innerHTML=stats([['Properties',String(d.properties.length)],['Tenants',String(d.tenants.length)]])+btn('Replace my data','bdo')}catch(e){toast('Wrong password or file')}return}
+ if(a=='bdo'){if(!pending)return;if(!armed){armed=1;el.textContent='Tap again to confirm';return}localStorage.setItem(AGM?'atlas-agent-v1':'atlas-data-v1',pending);return location.reload()}
+ return old(el)};
+const mg=V.manage;if(mg)V.manage=()=>{const r=mg();r[1]+=list([{h:'deposits',i:'card',t:'Deposits',v:ksh(A('tenants').reduce((n,t)=>n+held(t),0))},{h:'maint',i:'wrench',t:'Maintenance schedules',v:String(A('maint').length)},{h:'stock',i:'doc',t:'Stock',v:low().length+' low'},{h:'backup',i:'shield',t:'Backup',v:'Encrypted'}]);return r};
+const home=V.home;V.home=()=>{const r=home();r[1]+='<h2>More tools</h2>'+list([{h:'deposits',i:'card',t:'Deposits'},{h:'maint',i:'wrench',t:'Maintenance schedules'},{h:'stock',i:'doc',t:'Stock',v:low().length?low().length+' low':''},{h:'backup',i:'shield',t:'Backup'}]);return r};
+runPM().then(redraw);
+})();
+</script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getFirestore,doc,setDoc,deleteDoc,collection,onSnapshot,query,where}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
