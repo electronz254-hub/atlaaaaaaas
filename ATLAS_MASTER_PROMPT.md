@@ -154,10 +154,12 @@ The app is still a phone layout stretched wide. This phase makes PC feel like a 
 **[x] 29a. Sidebar shell.** Replace the bottom tab bar with a persistent left sidebar at 1000px and up: Home, Properties, Tenants, Rent, Manage, current section highlighted, small count badges where useful (e.g. open tickets). Phones keep the bottom tabs exactly as they are.
 Pass: at 1280px there is no bottom tab bar; at 380px tabs look the same as before.
 
-**[x] 29b. Dashboard grid for Home.** At 1000px and up, lay Home out as a multi-column grid of panels (collection rate, arrears, alerts, recent activity, quick actions) instead of one stacked column. Phones keep today's single column.
+**[x] 29b. Dashboard grid for Home.** At 1000px and up, lay Home out as a multi-column grid of panels (collection rate, arrears, alerts, recent activity, quick actions) instead of one stacked column. Phones keep today's single column. (Owner chose two columns, not three.)
 Pass: at 1280px at least 3 panels sit side by side; at 380px Home is unchanged.
 
-**[ ] 29c. Split layout for every remaining list.** Apply the list-left / work-area-right pattern (as used for Tenants, Properties and the Sales tools) to every screen still showing a plain list: Tickets, Notices, Documents, Expenses, Commitments, Payments, Messages, Water readings, Listings, Guarantors. New screens from here on get this by default.
+**[x] 29c1. Split layout: Tickets, Notices, Documents.** Done.
+
+**[x] 29c2. Split layout: Water billing, Vacancy posters.** Done. Payments and expenses stay on the Rent tab; commitments, messages and guarantors have no list screen of their own. Apply the list-left / work-area-right pattern (as used for Tenants, Properties and the Sales tools) to every screen still showing a plain list: Tickets, Notices, Documents, Expenses, Commitments, Payments, Messages, Water readings, Listings, Guarantors. New screens from here on get this by default.
 Pass: at 1280px, opening a ticket keeps the ticket list visible; at 380px each screen works as before.
 
 **[ ] 29d. Dense rows on PC.** At 1000px and up, every list row in a left pane uses one dense line (name/title, right-aligned key numbers, a small coloured status dot) instead of today's stacked mobile card. Phones keep the card layout.
