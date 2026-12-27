@@ -311,17 +311,17 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 **[x] J10. Tools.** Select (V), text (T), rectangle (R), ellipse (E), line (L), image (I); move, resize, rotate.
 **[x] J11. Layers.** Reorder, hide, lock, rename, group, opacity.
 **[x] J12. Styling.** Fill, stroke, shadow, fonts already on the device, alignment, snapping guides.
-**[ ] J13. Images.** Crop, brightness, contrast, saturation; original kept unchanged.
-**[ ] J14. Templates and data.** 6 vacancy templates; fields {rent} {unit} {property} {phone} fill from records; brand swatches from step 39.
-**[ ] J15. Export.** PNG, JPEG, PDF through the print dialog; save project in IndexedDB.
+**[x] J13. Images.** Crop, brightness, contrast, saturation; original kept unchanged.
+**[x] J14. Templates and data.** 6 vacancy templates; fields {rent} {unit} {property} {phone} fill from records; brand swatches from step 39.
+**[x] J15. Export.** PNG, JPEG, PDF through the print dialog; save project in IndexedDB.
 
 ### Plan Studio (floor plans)
-**[ ] J16. Draw.** Grid, walls, doors, windows, room labels, scale in metres, area calculated.
-**[ ] J17. Pins and layers.** Asset, meter, fault and photo pins on separate layers; pin opens the record (uses step 28).
+**[x] J16. Draw.** Grid, walls, doors, windows, room labels, scale in metres, area calculated.
+**[x] J17. Pins and layers.** Asset, meter, fault and photo pins on separate layers; pin opens the record (uses step 28).
 
 ### Document Studio
-**[ ] J18. Editor.** Headings, bold, lists, tables, page view, margins, header and footer.
-**[ ] J19. Merge and sign.** Insert record fields, preview per tenant, batch export, signature boxes (uses steps 22 and 65).
+**[x] J18. Editor.** Headings, bold, lists, tables, page view, margins, header and footer.
+**[x] J19. Merge and sign.** Insert record fields, preview per tenant, batch export, signature boxes (uses steps 22 and 65).
 
 ### Data Studio
 **[ ] J20. Grid.** Spreadsheet-style editing with arrow keys, copy and paste, freeze columns, filters; edits go through `store`.
