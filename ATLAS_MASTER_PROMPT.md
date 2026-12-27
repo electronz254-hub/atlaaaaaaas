@@ -162,7 +162,7 @@ Pass: at 1280px at least 3 panels sit side by side; at 380px Home is unchanged.
 **[x] 29c2. Split layout: Water billing, Vacancy posters.** Done. Payments and expenses stay on the Rent tab; commitments, messages and guarantors have no list screen of their own. Apply the list-left / work-area-right pattern (as used for Tenants, Properties and the Sales tools) to every screen still showing a plain list: Tickets, Notices, Documents, Expenses, Commitments, Payments, Messages, Water readings, Listings, Guarantors. New screens from here on get this by default.
 Pass: at 1280px, opening a ticket keeps the ticket list visible; at 380px each screen works as before.
 
-**[ ] 29d. Dense rows on PC.** At 1000px and up, every list row in a left pane uses one dense line (name/title, right-aligned key numbers, a small coloured status dot) instead of today's stacked mobile card. Phones keep the card layout.
+**[x] 29d. Dense rows on PC.** At 1000px and up, every list row in a left pane uses one dense line (name/title, right-aligned key numbers, a small coloured status dot) instead of today's stacked mobile card. Phones keep the card layout.
 Pass: at 1280px a 20-row list fits without the stacked spacing phones use; at 380px rows are unchanged.
 
 **[ ] 29e. Bulk actions everywhere.** Extend the checkbox + "select all" + bulk action bar already built for Tenants to every other list that supports a shared action (status change, delete, export, reminder or message send): Tickets, Notices, Leads, Documents, and the rest.
