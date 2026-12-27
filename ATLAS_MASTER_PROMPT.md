@@ -165,43 +165,51 @@ Pass: at 1280px, opening a ticket keeps the ticket list visible; at 380px each s
 **[x] 29d. Dense rows on PC.** At 1000px and up, every list row in a left pane uses one dense line (name/title, right-aligned key numbers, a small coloured status dot) instead of today's stacked mobile card. Phones keep the card layout.
 Pass: at 1280px a 20-row list fits without the stacked spacing phones use; at 380px rows are unchanged.
 
-**[ ] 29e. Bulk actions everywhere.** Extend the checkbox + "select all" + bulk action bar already built for Tenants to every other list that supports a shared action (status change, delete, export, reminder or message send): Tickets, Notices, Leads, Documents, and the rest.
+**[x] 29e1. Bulk actions: Tickets, Notices.** Done.
+
+**[x] 29e2. Bulk actions: Leads, Documents.** Done. Signed documents are never bulk deleted.
+
+**[x] 29e. Bulk actions everywhere.** Extend the checkbox + "select all" + bulk action bar already built for Tenants to every other list that supports a shared action (status change, delete, export, reminder or message send): Tickets, Notices, Leads, Documents, and the rest.
 Pass: selecting 3 tickets offers a 3-item bulk status change.
 
-**[ ] 29f. Command bar covers everything.** Extend Ctrl/Cmd+K search to every record type (leads, tickets, assets, vendors, documents, once they exist) and to quick actions ("New ticket", "New lead" …), grouped by type in the results.
+**[x] 29f. Command bar covers everything.** Extend Ctrl/Cmd+K search to every record type (leads, tickets, assets, vendors, documents, once they exist) and to quick actions ("New ticket", "New lead" …), grouped by type in the results.
 Pass: searching a lead's name from any screen opens it.
 
-**[ ] 29g. Shortcuts and filters everywhere.** Extend the N/P/"/" shortcut pattern and the save-named-view/column/filter controls built for the tenant table to every other table from 29c (e.g. L new lead, K new ticket); update the "?" help list.
+**[x] 29g1. Shortcuts: L, K, O, D, V and the "?" list.** Done.
+
+**[x] 29g2. Saved filters on list screens (lists have no columns to choose).** Done.
+
+**[x] 29g. Shortcuts and filters everywhere.** Extend the N/P/"/" shortcut pattern and the save-named-view/column/filter controls built for the tenant table to every other table from 29c (e.g. L new lead, K new ticket); update the "?" help list.
 Pass: pressing the shortcut for a screen's main "add" action opens that screen's new-record form from anywhere.
 
-**[ ] 30. Move-in and move-out.** Checklist per unit's assets, compared side by side; a changed item can create a deduction with one tap. Seal both inspections.
+**[x] 30. Move-in and move-out.** Checklist per unit's assets, compared side by side; a changed item can create a deduction with one tap. Seal both inspections.
 
 **[x] 31. Keys.** Key label, holder, phone, out date, due date, returned date. Overdue shown in red. Sealed.
 
 **[x] 32. Preventive maintenance.** Task, asset, every N months, next date. Creates one ticket when due, on app open.
 
-**[ ] 33. Vendors.** Name, trade, phone; jobs, average rating, average days and cost, calculated from linked tickets.
+**[x] 33. Vendors.** Name, trade, phone; jobs, average rating, average days and cost, calculated from linked tickets.
 
-**[ ] 34. Stock.** Item, quantity, reorder level, used-on-ticket. Low-stock alert.
+**[x] 34. Stock.** Item, quantity, reorder level, used-on-ticket. Low-stock alert.
 
 **[x] 35. Vacancy view.** Units empty now and leases ending within 30, 60 and 90 days.
 
 **[x] 36. Deposit ledger.** Held, deducted, refunded per tenant; total owed back to tenants shown apart from income.
 
-**[ ] 37. Management invoice.** Monthly, per property: rent collected × fee %, plus listed charges. Numbered download.
+**[x] 37. Management invoice.** Monthly, per property: rent collected × fee %, plus listed charges. Numbered download.
 
-**[ ] 38. Bank reconciliation.** Upload CSV, map date, amount and reference columns, match by code then amount and date, list unmatched. Never auto-records.
+**[x] 38. Bank reconciliation.** Upload CSV, map date, amount and reference columns, match by code then amount and date, list unmatched. Never auto-records.
 
 ### Phase E: Marketing
-**[ ] 39. Brand kit.** Logo, name, colour, phone; applied to posters, receipts, invoices.
+**[x] 39. Brand kit.** Logo, name, colour, phone; applied to posters, receipts, invoices.
 
-**[ ] 40. Social pack.** From one vacant unit: square and status-size images on canvas, plus Instagram, Facebook and WhatsApp captions.
+**[x] 40. Social pack.** From one vacant unit: square and status-size images on canvas, plus Instagram, Facebook and WhatsApp captions.
 
-**[ ] 41. Post planner.** Date, channel, caption, Posted tick. The user posts manually.
+**[x] 41. Post planner.** Date, channel, caption, Posted tick. The user posts manually.
 
-**[ ] 42. Listing age.** Days listed and enquiries per week from leads; after 14 days with none, suggest new photos or a price review.
+**[x] 42. Listing age.** Days listed and enquiries per week from leads; after 14 days with none, suggest new photos or a price review.
 
-**[ ] 43. Referrals.** Partner, phone, leads sent, deals signed, reward owed and paid.
+**[x] 43. Referrals.** Partner, phone, leads sent, deals signed, reward owed and paid.
 
 **[ ] 44. Follow-ups.** Three editable messages on days 1, 3 and 7; due list on the home screen; stops when the lead replies or is Lost.
 
@@ -279,7 +287,7 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 ---
 
 ## Phase J: Atlas Studio (split-layout tools)
-**Build order:** after step 88. Steps 89–96 need a server and wait for approval. Steps already done stay as they are.
+**Build order:** started early at the owner's request; steps 44–88 are still open. Steps 89–96 need a server and wait for approval. Steps already done stay as they are.
 
 **Rules for J steps:**
 - Same light style and split layout as the rest of the app. No dark workspace.
@@ -289,7 +297,7 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 - Every tool has an icon, tooltip with shortcut, pressed state and a working action. No dead or "coming soon" buttons.
 
 ### Shell
-**[ ] J1. Frame.** Split layout: studio switcher and list on the left (Manage, Design, Plan, Document, Data, Automate), work area on the right with a tool bar above it. Show a studio only once built.
+**[x] J1. Frame.** Split layout: studio switcher and list on the left (Manage, Design, Plan, Document, Data, Automate), work area on the right with a tool bar above it. Show a studio only once built.
 **[ ] J2. Menus and commands.** One command list `{id,label,icon,shortcut,enabled(),run()}` feeds menus, tool bar, right-click and Ctrl+K.
 **[ ] J3. Panels.** Properties, History, Assets, Notes as tabs in the existing third pane; collapsible; layout saved.
 **[ ] J4. Document tabs.** Several records open at once; close, reorder, restore after reload.
