@@ -308,9 +308,9 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 
 ### Design Studio (posters and social images)
 **[x] J9. Canvas.** Artboards A4, square, status; zoom 10–400%, pan, rulers.
-**[ ] J10. Tools.** Select (V), text (T), rectangle (R), ellipse (E), line (L), image (I); move, resize, rotate.
-**[ ] J11. Layers.** Reorder, hide, lock, rename, group, opacity.
-**[ ] J12. Styling.** Fill, stroke, shadow, fonts already on the device, alignment, snapping guides.
+**[x] J10. Tools.** Select (V), text (T), rectangle (R), ellipse (E), line (L), image (I); move, resize, rotate.
+**[x] J11. Layers.** Reorder, hide, lock, rename, group, opacity.
+**[x] J12. Styling.** Fill, stroke, shadow, fonts already on the device, alignment, snapping guides.
 **[ ] J13. Images.** Crop, brightness, contrast, saturation; original kept unchanged.
 **[ ] J14. Templates and data.** 6 vacancy templates; fields {rent} {unit} {property} {phone} fill from records; brand swatches from step 39.
 **[ ] J15. Export.** PNG, JPEG, PDF through the print dialog; save project in IndexedDB.

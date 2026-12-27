@@ -14,6 +14,10 @@ body.studio #st{display:grid;grid-template-columns:300px minmax(0,1fr) auto;gap:
 #st h6{margin:10px 20px 4px;color:var(--sub);font-size:12px}
 #st .work{padding:24px}#st dl{display:grid;grid-template-columns:160px 1fr;gap:10px;max-width:640px}#st dt{color:var(--sub)}#st dd{margin:0}
 #st .x{margin-left:auto}
+#st .pb select{width:100%;padding:8px;border:0;border-radius:10px;background:var(--fill);color:var(--ink)}#st .pb [data-s]{margin-bottom:4px}
+#st .lr{display:flex;gap:3px;align-items:center;margin:4px 0;padding:3px;border-radius:10px}#st .lr.on{background:var(--fill)}
+#st .pb input{margin:0}#st .lr input:not([type=checkbox]){flex:1;min-width:0;padding:6px}#st .lr button{padding:6px}
+#st textarea.ed{position:absolute;width:240px;height:90px;margin:0;box-shadow:0 4px 20px rgba(0,0,0,.25);z-index:1}
 #st .work.art{padding:0;overflow:hidden;position:relative}#st canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #st .zm{position:absolute;right:10px;bottom:10px;padding:4px 8px;border-radius:8px;background:var(--fill);font-size:12px}
 #st .ls button.sub{padding-left:28px;width:calc(100% - 20px)}
