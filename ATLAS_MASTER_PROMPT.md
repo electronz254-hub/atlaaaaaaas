@@ -299,15 +299,15 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 ### Shell
 **[x] J1. Frame.** Split layout: studio switcher and list on the left (Manage, Design, Plan, Document, Data, Automate), work area on the right with a tool bar above it. Show a studio only once built.
 **[x] J2. Menus and commands.** One command list `{id,label,icon,shortcut,enabled(),run()}` feeds menus, tool bar, right-click and Ctrl+K.
-**[ ] J3. Panels.** Properties, History, Assets, Notes as tabs in the existing third pane; collapsible; layout saved.
-**[ ] J4. Document tabs.** Several records open at once; close, reorder, restore after reload.
-**[ ] J5. Workspaces.** Presets Collections, Leasing, Marketing, Maintenance, plus "Save mine" and "Reset".
+**[x] J3. Panels.** Properties, History, Assets, Notes as tabs in the existing third pane; collapsible; layout saved.
+**[x] J4. Document tabs.** Several records open at once; close, reorder, restore after reload.
+**[x] J5. Workspaces.** Presets Collections, Leasing, Marketing, Maintenance, plus "Save mine" and "Reset".
 **[ ] J6. Undo and redo.** Ctrl+Z / Ctrl+Shift+Z for edits and editors, 50 levels. Sealed records cannot be undone.
 **[ ] J7. Inspector.** Selecting anything shows editable fields in Properties; several items show shared fields only.
-**[ ] J8. Manage studio.** Portfolio tree (property, unit, tenant) on the left; table, board or details on the right.
+**[x] J8. Manage studio.** Portfolio tree (property, unit, tenant) on the left; table, board or details on the right.
 
 ### Design Studio (posters and social images)
-**[ ] J9. Canvas.** Artboards A4, square, status; zoom 10–400%, pan, rulers.
+**[x] J9. Canvas.** Artboards A4, square, status; zoom 10–400%, pan, rulers.
 **[ ] J10. Tools.** Select (V), text (T), rectangle (R), ellipse (E), line (L), image (I); move, resize, rotate.
 **[ ] J11. Layers.** Reorder, hide, lock, rename, group, opacity.
 **[ ] J12. Styling.** Fill, stroke, shadow, fonts already on the device, alignment, snapping guides.
