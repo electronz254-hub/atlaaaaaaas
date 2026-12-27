@@ -298,7 +298,7 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 
 ### Shell
 **[x] J1. Frame.** Split layout: studio switcher and list on the left (Manage, Design, Plan, Document, Data, Automate), work area on the right with a tool bar above it. Show a studio only once built.
-**[ ] J2. Menus and commands.** One command list `{id,label,icon,shortcut,enabled(),run()}` feeds menus, tool bar, right-click and Ctrl+K.
+**[x] J2. Menus and commands.** One command list `{id,label,icon,shortcut,enabled(),run()}` feeds menus, tool bar, right-click and Ctrl+K.
 **[ ] J3. Panels.** Properties, History, Assets, Notes as tabs in the existing third pane; collapsible; layout saved.
 **[ ] J4. Document tabs.** Several records open at once; close, reorder, restore after reload.
 **[ ] J5. Workspaces.** Presets Collections, Leasing, Marketing, Maintenance, plus "Save mine" and "Reset".
