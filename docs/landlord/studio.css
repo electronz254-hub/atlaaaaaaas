@@ -86,3 +86,4 @@ body.studio #st{grid-template-columns:196px minmax(0,1fr) auto;gap:8px;padding:8
 #st .card .hd{display:flex;justify-content:space-between;align-items:center;cursor:move;touch-action:none}#st .card>b{font-size:26px}#st .card .ch{max-height:calc(100% - 60px)}
 #st .rs{position:absolute;right:0;bottom:0;width:14px;height:14px;cursor:nwse-resize;touch-action:none;border-right:3px solid #999;border-bottom:3px solid #999}
 #st .card{display:flex;flex-direction:column}#st .card .ch{flex:1;min-height:0;height:0;max-height:none}#st .card .hd{flex:none}
+#st .gr input.cell{width:100%;min-width:100px;margin:0}

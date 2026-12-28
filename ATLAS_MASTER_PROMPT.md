@@ -211,7 +211,7 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 
 **[x] 43. Referrals.** Partner, phone, leads sent, deals signed, reward owed and paid.
 
-**[ ] 44. Follow-ups.** Three editable messages on days 1, 3 and 7; due list on the home screen; stops when the lead replies or is Lost.
+**[x] 44. Follow-ups.** Three editable messages on days 1, 3 and 7; due list on the home screen; stops when the lead replies or is Lost.
 
 **[ ] 45. Landlord pitch.** Printable proposal from the agent's real figures, services and fee.
 
@@ -324,7 +324,7 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 **[x] J19. Merge and sign.** Insert record fields, preview per tenant, batch export, signature boxes (uses steps 22 and 65).
 
 ### Data Studio
-**[ ] J20. Grid.** Spreadsheet-style editing with arrow keys, copy and paste, freeze columns, filters; edits go through `store`.
+**[x] J20. Grid.** Spreadsheet-style editing with arrow keys, copy and paste, freeze columns, filters; edits go through `store`.
 **[x] J21. Pivot and charts.** Drag fields to rows, columns and values; bar, line and donut charts drawn in SVG.
 **[x] J22. Dashboard builder.** Drag, resize and save chart and number cards.
 
