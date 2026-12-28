@@ -302,8 +302,8 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 **[x] J3. Panels.** Properties, History, Assets, Notes as tabs in the existing third pane; collapsible; layout saved.
 **[x] J4. Document tabs.** Several records open at once; close, reorder, restore after reload.
 **[x] J5. Workspaces.** Presets Collections, Leasing, Marketing, Maintenance, plus "Save mine" and "Reset".
-**[ ] J6. Undo and redo.** Ctrl+Z / Ctrl+Shift+Z for edits and editors, 50 levels. Sealed records cannot be undone.
-**[ ] J7. Inspector.** Selecting anything shows editable fields in Properties; several items show shared fields only.
+**[x] J6. Undo and redo.** Ctrl+Z / Ctrl+Shift+Z for edits and editors, 50 levels. Sealed records cannot be undone.
+**[x] J7. Inspector.** Selecting anything shows editable fields in Properties; several items show shared fields only.
 **[x] J8. Manage studio.** Portfolio tree (property, unit, tenant) on the left; table, board or details on the right.
 
 ### Design Studio (posters and social images)
@@ -325,8 +325,8 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 
 ### Data Studio
 **[ ] J20. Grid.** Spreadsheet-style editing with arrow keys, copy and paste, freeze columns, filters; edits go through `store`.
-**[ ] J21. Pivot and charts.** Drag fields to rows, columns and values; bar, line and donut charts drawn in SVG.
-**[ ] J22. Dashboard builder.** Drag, resize and save chart and number cards.
+**[x] J21. Pivot and charts.** Drag fields to rows, columns and values; bar, line and donut charts drawn in SVG.
+**[x] J22. Dashboard builder.** Drag, resize and save chart and number cards.
 
 ### Automate Studio
 **[ ] J23. Canvas.** Step 85 with zoom, minimap, test run showing what would happen, and run log.

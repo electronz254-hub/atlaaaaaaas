@@ -75,3 +75,14 @@ body.studio #st{grid-template-columns:196px minmax(0,1fr) auto;gap:8px;padding:8
 #st-print .pg tbody table{width:100%;border-collapse:collapse;table-layout:fixed}#st-print .pg tbody table td{border:1px solid #999;padding:4px 8px}
 #st-print .sig{break-inside:avoid;min-height:90px}#st-print .sig img{display:block;width:300px;height:90px}#st-print .sig small{display:block;border-top:1px solid #222}
 #st-print .sig:not(:has(img)){padding-top:70px}
+#st .work.datav{overflow:auto;background:none;padding:0 12px 12px}
+#st .gr{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}#st .gr th,#st .gr td{padding:6px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;white-space:nowrap;background:var(--bg)}
+#st .gr thead th{position:sticky;top:0;z-index:2}#st .gr td:first-child,#st .gr th:first-child{position:sticky;left:0;z-index:1}#st .gr thead th:first-child{z-index:3}
+#st .gr th input{width:100px;margin:4px 0 0;padding:4px 6px}#st .gr td.in{box-shadow:inset 0 0 0 2px var(--tint)}
+#st .chip{display:inline-block;padding:4px 10px;margin:0 4px 4px 0;border-radius:99px;background:var(--fill);cursor:grab}
+#st .zones{display:flex;gap:8px;margin:8px 0}#st .zones>div{flex:1;border:1px dashed #999;border-radius:10px;padding:8px}
+#st .ch{width:100%;max-width:640px;max-height:320px}
+#st .board{position:relative;margin-top:10px}#st .card{position:absolute;box-sizing:border-box;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:0 10px 8px;background:var(--bg)}
+#st .card .hd{display:flex;justify-content:space-between;align-items:center;cursor:move;touch-action:none}#st .card>b{font-size:26px}#st .card .ch{max-height:calc(100% - 60px)}
+#st .rs{position:absolute;right:0;bottom:0;width:14px;height:14px;cursor:nwse-resize;touch-action:none;border-right:3px solid #999;border-bottom:3px solid #999}
+#st .card{display:flex;flex-direction:column}#st .card .ch{flex:1;min-height:0;height:0;max-height:none}#st .card .hd{flex:none}
