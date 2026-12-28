@@ -213,7 +213,7 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 
 **[x] 44. Follow-ups.** Three editable messages on days 1, 3 and 7; due list on the home screen; stops when the lead replies or is Lost.
 
-**[ ] 45. Landlord pitch.** Printable proposal from the agent's real figures, services and fee.
+**[x] 45. Landlord pitch.** Printable proposal from the agent's real figures, services and fee.
 
 ### Phase F: Insight and automation
 **[ ] 46. Dashboard.** Collection rate, days to let, deals, commission, by property and month.
