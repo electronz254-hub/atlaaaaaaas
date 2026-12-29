@@ -19,6 +19,7 @@ You are the developer of Atlas Homes, a rental management app for Mombasa with a
 - Apply one Python patch to both and assert how many times each target string matches.
 - Forms: `F` (fields per kind), `form(kind,id,edit)`, and the `submit` listener.
 - Clicks: buttons carry `data-do="action:arg:arg"`, handled in `act()`.
+- New features: `features/<name>.js` (see `features/loader.js`), in both apps; do not grow `index.html`.
 - Screens: `view()`, `V`, `board(p)`, `t360(t)`. Menu groups: `GR`.
 - Data: `store.add/update/remove`, saved in localStorage. History: `seal(kind,tenantId,text)`.
 - Helpers: `esc`, `ksh`, `toast`, `sheet`, `shut`, `list`, `btn`, `download`, `wa`.
@@ -337,8 +338,8 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 ## Phase K: Groundwork (do before L–S)
 `(F3)` = number in the feature list. `★` = new idea. Tags: [Phone] free on device, [AI] needs the user's own key, [Sync] needs Firestore.
 
-**[ ] 97. ★ Bigger storage.** Move data and photos from localStorage to IndexedDB behind `store`. Copy first, check counts, keep the old copy until the user has reopened twice. Pass: old data loads; a 200-photo test saves.
-**[ ] 98. ★ Module files.** New features go in `docs/*/features/*.js`, loaded when first opened. Do not grow `index.html`. Pass: app opens with no errors, offline included.
+**[x] 97. ★ Bigger storage.** Move data and photos from localStorage to IndexedDB behind `store`. Copy first, check counts, keep the old copy until the user has reopened twice. Pass: old data loads; a 200-photo test saves.
+**[x] 98. ★ Module files.** New features go in `docs/*/features/*.js`, loaded when first opened. Do not grow `index.html`. Pass: app opens with no errors, offline included.
 **[ ] 99. ★ Demo mode.** "Try with sample data": 2 properties, 20 units, 6 months. Separate store, "DEMO" banner, one tap to leave, never synced.
 **[ ] 100. ★ App lock.** Check what existing PIN code does, then cover opening the app and hide amounts when switching apps. Say it is not encryption. Include a recovery path.
 **[ ] 101. ★ Firestore safety check.** Ask the owner to paste the current rules from Firebase console > Firestore > Rules. Save them as `firestore.rules` in the repo, test that a stranger and an unassigned agent can read nothing, and give the corrected rules to publish. Must pass before any step that shares data.

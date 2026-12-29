@@ -226,7 +226,7 @@ body.two #dl{display:block;position:fixed;z-index:3;top:0;bottom:0;left:calc(var
 @media(min-width:900px) and (hover:hover){#sidenav:hover{width:224px;transition-delay:.08s}#sidenav:hover span{opacity:1}}
 </style>
 <main id="root" class="screen"></main><section id="push" class="screen"></section><div id="dl"></div><div id="tabs"></div><nav id="sidenav"></nav><div id="scrim"></div><div id="sheet" role="dialog" aria-modal="true"><u></u><div class="inner"></div><button class="btn plain" data-close>Close</button></div><div id="toast" role="status"></div>
-<script>
+<script type="text/atlas">
 const $=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const day=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10),left=d=>Math.ceil((new Date(d)-Date.now())/864e5);
@@ -247,12 +247,12 @@ tickets:[r('s1',{title:'Leaking pipe',property:'p0',unit:'B04',trade:'Plumbing',
 notices:[r('n1',{type:'Rent demand',who:'Said Nassir',status:'Acknowledged'}),r('n2',{type:'Notice to vacate',who:'Amina Khalfan',status:'Resolved'}),r('n3',{type:'Rent review',who:'Milimani Villas',status:'Served'}),r('n4',{type:'Access notice',who:'Highridge Flats',status:'Resolved'})],
 documents:[r('d1',{name:'Lease renewal',who:'Juma Mwangi',status:'Signed',type:'Lease'}),r('d2',{name:'New lease offer',who:'Amina Khalfan',status:'Pending',type:'Lease'}),r('d3',{name:'Move-in inspection',who:'Sunrise, 9C',status:'Signed',type:'Inspection'}),r('d4',{name:'Rent demand',who:'Said Nassir',status:'Pending',type:'Notice'}),r('d5',{name:'Monthly payout statement',who:'All properties, generated',type:'Statement',status:'N/A'})],
 payments:[r('y1',{tenant:'t0',amount:24500,code:'SLK2A9X1',at:day(0).slice(0,7)+'-03'}),r('y2',{tenant:'t2',amount:24000,code:'SLK3B7Q4',at:day(0).slice(0,7)+'-02'}),r('y3',{tenant:'t4',amount:13000,code:'SLK5C1M8',at:day(0).slice(0,7)+'-06'}),...H],graces:[r('g1',{tenant:'t1',month:day(0).slice(0,7),from:day(-3),until:day(1),days:4,owed:21000,status:'Active'})],messages:[],commitments:[r('c1',{title:'Loan repayment',day:7,amount:40000}),r('c2',{title:'KPLC and water',day:12,amount:14000}),r('c3',{title:'Caretaker salary',day:28,amount:12000})],ledger:chain([['Payment','t0','KSh 24,500 received (M-Pesa SLK2A9X1)'],['Notice','','Rent demand (Said Nassir) is now Served'],['Note','t3','Photographed unit 14 before handover. No damage found.'],['Grace','t1',`Amina Khalfan was given 4 grace days to pay ${CUR} 21,000 by ${day(1)}. Balance 8 to 4 days.`]]),expenses:[{id:'e1',title:'Caretaker salary',property:'p0',category:'Caretaker',amount:12000,at:day(-3)},{id:'e2',title:'Water pump repair',property:'p1',category:'Repairs',amount:8500,at:day(-6)}]}};
-const ukey=s=>String(s??'').trim().toLowerCase();const SYNC={push(){},del(){}};const AGM=false;const store=(()=>{const K=AGM?'atlas-agent-v1':'atlas-data-v1';let d,cb=()=>{};try{d=JSON.parse(localStorage.getItem(K))}catch(e){}d=d||(AGM?{properties:[],tenants:[],tickets:[],notices:[],documents:[],payments:[],messages:[]}:SEED());d.expenses=d.expenses||[];d.commitments=d.commitments||[];d.ledger=d.ledger||[];d.payers=d.payers||[];d.echoes=d.echoes||[];d.readings=d.readings||[];d.deductions=d.deductions||[];d.listings=d.listings||[];d.agents=d.agents||[];d.inspections=d.inspections||[];d.graces=d.graces||[];d.pulse=d.pulse||[];d.chat=d.chat||[];d.leads=d.leads||[];d.viewings=d.viewings||[];d.applications=d.applications||[];d.guarantors=d.guarantors||[];d.offers=d.offers||[];d.holds=d.holds||[];d.commissions=d.commissions||[];d.mandates=d.mandates||[];d.leases=d.leases||[];d.assets=d.assets||[];d.photos=d.photos||[];(d.tickets||[]).forEach(k=>{k.made=k.made||Date.now()});
+const ukey=s=>String(s??'').trim().toLowerCase();const SYNC={push(){},del(){}};const AGM=false;const store=(()=>{const K=AGM?'atlas-agent-v1':'atlas-data-v1';let d,cb=()=>{};try{d=JSON.parse(ADB.raw)}catch(e){}d=d||(AGM?{properties:[],tenants:[],tickets:[],notices:[],documents:[],payments:[],messages:[]}:SEED());d.expenses=d.expenses||[];d.commitments=d.commitments||[];d.ledger=d.ledger||[];d.payers=d.payers||[];d.echoes=d.echoes||[];d.readings=d.readings||[];d.deductions=d.deductions||[];d.listings=d.listings||[];d.agents=d.agents||[];d.inspections=d.inspections||[];d.graces=d.graces||[];d.pulse=d.pulse||[];d.chat=d.chat||[];d.leads=d.leads||[];d.viewings=d.viewings||[];d.applications=d.applications||[];d.guarantors=d.guarantors||[];d.offers=d.offers||[];d.holds=d.holds||[];d.commissions=d.commissions||[];d.mandates=d.mandates||[];d.leases=d.leases||[];d.assets=d.assets||[];d.photos=d.photos||[];(d.tickets||[]).forEach(k=>{k.made=k.made||Date.now()});
 const mk=()=>{d.units=d.units||[];let n=0;for(const t of d.tenants||[]){const l=String(t.unit??'').trim();if(l&&t.property&&!d.units.some(u=>u.property==t.property&&ukey(u.label)==ukey(l))){d.units.push({id:uid(),property:t.property,label:l,type:'Other',rent:+t.rent||0});n++}}for(const p of d.properties||[]){const c=d.units.filter(u=>u.property==p.id).length;if(c&&+p.units!==c){if(+p.units>c)p.declared=+p.units;p.units=c;n++}}return n};
-try{if(mk()&&localStorage.getItem(K))localStorage.setItem(K,JSON.stringify(d))}catch(e){}
+if(mk()&&ADB.raw)ADB.set(d).catch(()=>{});
 const HIDE=['id','data','photo','img','sig','key'],clean=o=>{const x={};for(const[k,v]of Object.entries(o||{}))if(!HIDE.includes(k)&&v!==undefined&&!(JSON.stringify(v)||'').includes('data:'))x[k]=JSON.parse(JSON.stringify(v));return x};
 const log=(col,recordId,action,before,after)=>{d.audit=d.audit||[];d.audit.unshift({at:new Date().toISOString(),who:AGM?(d.agentInfo?.name||'Agent'):'Owner',col,recordId,action,before,after});if(d.audit.length>2000)d.audit.length=2000};
-const save=()=>{mk();try{localStorage.setItem(K,JSON.stringify(d))}catch(e){toast('Could not save on this device')}cb(d)};
+const save=()=>{mk();ADB.set(d).catch(()=>toast('Could not save on this device'));cb(d)};
 return{watch(f){cb=f;f(d)},async addMany(c,a){const R=a.map((o,i)=>({id:uid()+i,...o}));d[c]=(d[c]||[]).concat(R);R.forEach(r=>log(c,r.id,'add',null,clean(r)));save();R.forEach(r=>SYNC.push(c,r,1))},async add(c,o){const r={id:uid(),...o};(d[c]=d[c]||[]).unshift(r);log(c,r.id,'add',null,clean(r));save();SYNC.push(c,r,1)},all(){return d},prune(c,f){const n=(d[c]||[]).length;d[c]=(d[c]||[]).filter(f);if(d[c].length!=n)save()},apply(c,ch){d[c]=d[c]||[];let n=0;for(const[t,r]of ch){const i=d[c].findIndex(x=>x.id==r.id);if(t=="removed"){if(i>-1){d[c].splice(i,1);n++}}else if(i>-1)Object.assign(d[c][i],r),n++;else d[c].unshift(r),n++}if(n)save()},async update(c,id,p,was){const r=d[c].find(x=>x.id==id),o={...r,...was},K=Object.keys(p).filter(k=>JSON.stringify(o[k]??'')!==JSON.stringify(p[k]??'')),B=clean(Object.fromEntries(K.map(k=>[k,o[k]??'']))),N=clean(Object.fromEntries(K.map(k=>[k,p[k]??''])));Object.assign(r,p);if(Object.keys(N).length)log(c,id,'update',B,N);save();SYNC.push(c,r,0)},async remove(c,id){const r=d[c].find(x=>x.id==id);if(r)log(c,id,'remove',clean(r),null);d[c]=d[c].filter(x=>x.id!=id);save();SYNC.del(c,id)},async reset(){if(AGM)return;d=SEED();save()}}})();
 /* ===== APP ===== */
 let D,tab='home',shown='',filter=0,dfilter=0,rtype=0,rper=1,month=5,theme='light';try{theme=localStorage.getItem('atlas-theme')||'light'}catch(e){}
@@ -555,7 +555,7 @@ for(const e of x.d.ledger||[]){const t=`[Agent ${a.name}] ${e.text}`;if(!D.ledge
 shut();toast(n+' new record'+(n==1?'':'s')+' from '+a.name)}
 function agSend(){const c='ATLAS-UPDATE-'+agb64({v:1,ret:1,agent:D.agentInfo,at:day(0),d:{tenants:D.tenants,tickets:D.tickets,payments:D.payments,messages:D.messages,readings:D.readings,deductions:D.deductions,echoes:D.echoes,listings:D.listings,inspections:D.inspections,ledger:D.ledger}});AGC=c;sheet(`<h3>Send update to landlord</h3><p>Everything you recorded: payments, water readings, repairs and notes. Your landlord pastes it into Atlas to merge it.</p>${agTa(c,1)}<button class="btn" data-do="agcopy">Copy code</button><a class="btn link" href="https://wa.me/?text=${encodeURIComponent(c)}" target="_blank" rel="noopener">Send on WhatsApp</a>`)}
 function agJoin(){sheet(`<h3>Enter your access code</h3><p>Your landlord sends a code that unlocks only the properties they chose for you.${D.agentInfo?' A new code replaces this copy, so send your update first.':''}</p>${agTa('',0).replace('id="agin"','id="agcode"')}${btn('Unlock my properties','agjoingo')}`)}
-function agJoinGo(){let x;try{x=agunb($('#agcode').value)}catch(e){return toast('That code is not readable')}if(!x.agent||!x.d||x.ret)return toast('That is not an agent access code');try{localStorage.setItem('atlas-agent-v1',JSON.stringify({...x.d,agentInfo:x.agent}));localStorage.setItem('atlas-region',JSON.stringify(x.rg||{cc:'KE'}));if(x.ws)localStorage.setItem('atlas-ws-a',x.ws)}catch(e){return toast('Could not save on this device')}location.reload()}
+function agJoinGo(){let x;try{x=agunb($('#agcode').value)}catch(e){return toast('That code is not readable')}if(!x.agent||!x.d||x.ret)return toast('That is not an agent access code');try{localStorage.setItem('atlas-region',JSON.stringify(x.rg||{cc:'KE'}));if(x.ws)localStorage.setItem('atlas-ws-a',x.ws)}catch(e){return toast('Could not save on this device')}ADB.set(JSON.stringify({...x.d,agentInfo:x.agent})).then(()=>location.reload(),()=>toast('Could not save on this device'))}
 V.agentbox=()=>['Agent access',stats([['Signed in as',(D.agentInfo||{name:'Landlord'}).name],['Properties',String(D.properties.length)]])+(AGM?btn('Chat with landlord','chat:'+((D.agentInfo||{}).id||''))+btn('Send update to landlord','agsend')+btn('Create landlord pitch','pt:open')+'<button class="btn plain" data-do="agjoin">Enter a new access code</button>':'<p class="foot">This is the landlord app. Agents use the Atlas agent app.</p>')];
 if(AGM){GR.splice(0,GR.length,['manage','Manage','Jobs, notices, inspections, vacancies','wrench','#3367D6',['services','notices','inspections','vacancies','leads','viewings','applications','offers','holds','commissions','mandates','leases']],['money','Money','Water bills','card','#2E7D32',['water','rentcomp','dashboard']],['records','Records','Documents and activity','doc','#7552C8',['documents','ledger']],['prefs','Preferences','Reminders, settings','gear','#77777D',['reminders','settings']],['agent','Agent','Send your update to the landlord','people','#0F9B8E',['agentbox']]);
 V.home=()=>{const mo=day(0).slice(0,7),ex=sum(D.tenants,'rent'),got=sum(D.payments.filter(x=>(x.at||'').slice(0,7)==mo),'amount');return['Home',hero('Collected, '+mname(mo),ksh(got),ex?got/ex*100:0,'Still to collect',ksh(Math.max(0,ex-got)))+stats([['Tenants',String(D.tenants.length)],['Properties',String(D.properties.length)]])+qa()+'<h2>Needs attention</h2>'+list([...D.tenants.filter(t=>t.arrears>0).map(t=>({h:t.id,i:'card',c:'#D70015',t:'Rent arrears',d:t.name,v:ksh(t.arrears)})),...D.tickets.filter(open).map(t=>({do:'ticket:'+t.id,i:'wrench',c:'#3367D6',t:t.title,d:pname(t.property),v:t.status})),...D.properties.filter(inspDue).map(p=>({do:'insp:'+p.id,i:'shield',c:'#2E7D32',t:'Inspection due',d:p.name,v:'Start'}))],'All clear.')+'<p class="foot">Agent: '+esc((D.agentInfo||{}).name||'')+'. You see only the properties your landlord shared.</p>']};
@@ -981,7 +981,7 @@ store.watch(d=>{D=d;if(AGM&&!d.agentInfo&&!agAsked){agAsked=1;setTimeout(agJoin,
 .cc>a,.cc>div{background:var(--card);border-radius:20px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 8px 24px -12px rgba(0,0,0,.2)}
 .cc small{display:block;color:var(--sub)}.cc b{font-size:24px}.cc .w{grid-column:1/-1}
 </style>
-<script>
+<script type="text/atlas">
 (()=>{
 const D2=()=>store.all(),A=c=>D2()[c]||[];
 F.key=['keys',()=>[['label','Key label'],['holder','Holder'],['phone','Phone','tel'],['out','Out date','date'],['due','Due date','date']],{returned:''}];
@@ -1008,7 +1008,7 @@ const mg=V.manage;if(mg)V.manage=()=>{const r=mg();r[1]+='<h2>Operations</h2>'+l
 dispatchEvent(new HashChangeEvent('hashchange'));
 })();
 </script>
-<script>
+<script type="text/atlas">
 (()=>{
 const A=c=>store.all()[c]||[],redraw=()=>dispatchEvent(new HashChangeEvent('hashchange'));
 const inp=(id,ph,type='text')=>`<input id="${id}" type="${type}" placeholder="${ph}" aria-label="${ph}" style="width:100%;margin:6px 0;padding:12px;border-radius:12px;border:1px solid #8886;background:transparent;color:inherit">`;
@@ -1040,7 +1040,7 @@ const old=act;act=async el=>{const[a,b,c]=el.dataset.do.split(':');
  if(a=='bchk'){pending=null;armed=0;try{const f=JSON.parse(await $('#bfile').files[0].text());if(f.app!=(AGM?'agent':'landlord'))return toast('This backup is from the other app');
    pending=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(f.i)},await key($('#bpw').value,un(f.s)),un(f.d)));const d=JSON.parse(pending);
    $('#bprev').innerHTML=stats([['Properties',String(d.properties.length)],['Tenants',String(d.tenants.length)]])+btn('Replace my data','bdo')}catch(e){toast('Wrong password or file')}return}
- if(a=='bdo'){if(!pending)return;if(!armed){armed=1;el.textContent='Tap again to confirm';return}localStorage.setItem(AGM?'atlas-agent-v1':'atlas-data-v1',pending);return location.reload()}
+ if(a=='bdo'){if(!pending)return;if(!armed){armed=1;el.textContent='Tap again to confirm';return}return ADB.set(pending).then(()=>location.reload(),()=>toast('Could not save on this device'))}
  return old(el)};
 const mg=V.manage;if(mg)V.manage=()=>{const r=mg();r[1]+=list([{h:'deposits',i:'card',t:'Deposits',v:ksh(A('tenants').reduce((n,t)=>n+held(t),0))},{h:'maint',i:'wrench',t:'Maintenance schedules',v:String(A('maint').length)},{h:'stock',i:'doc',t:'Stock',v:low().length+' low'},{h:'backup',i:'shield',t:'Backup',v:'Encrypted'}]);return r};
 const home=V.home;V.home=()=>{const r=home();r[1]+='<h2>More tools</h2>'+list([{h:'deposits',i:'card',t:'Deposits'},{h:'maint',i:'wrench',t:'Maintenance schedules'},{h:'stock',i:'doc',t:'Stock',v:low().length?low().length+' low':''},{h:'backup',i:'shield',t:'Backup'}]);return r};
@@ -1188,7 +1188,7 @@ show()},true);}
 window.ATLAS={data:()=>store.all(),esc,money:ksh};runPM().then(redraw);
 })();
 </script>
-<script type="module">
+<script type="text/atlas-module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getFirestore,doc,setDoc,deleteDoc,collection,onSnapshot,query,where}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import{getMessaging,getToken,onMessage}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
@@ -1220,7 +1220,7 @@ onSnapshot(doc(db,'workspaces',ws,'agents',aid),s=>{if(!s.exists())return;const 
 CS.filter(c=>c!='notices').forEach(c=>store.prune(c,r=>P.includes(pid(c,r))||(c=='chat'&&r._a==aid)));
 if(!P.length)return;const R=c=>collection(db,'workspaces',ws,c);
 CS.filter(c=>c!='notices').forEach(c=>subs.push(feed(c,c=='properties'?query(R(c),where('id','in',P)):c=='chat'?query(R(c),where('_a','==',aid)):query(R(c),where('_p','in',P)))))})})();
-</script><script>
+</script><script type="text/atlas">
 /* Step 44: follow-ups on days 1, 3 and 7 */
 (()=>{const DAYS=[1,3,7],DEF={1:'Hello {name}, thank you for asking about {unit} at {property}. Would you like to arrange a viewing?',3:'Hello {name}, is {unit} at {property} still of interest? I can answer any questions.',7:'Hello {name}, this is my last follow-up about {unit} at {property}. Reply if you would still like to view it.'};
 const text=n=>(D.followups||[]).find(x=>x.id=='fu'+n)?.text||DEF[n];
@@ -1238,4 +1238,33 @@ if(!l)return;if(act=='replied'){await store.update('leads',l.id,{replied:new Dat
 const day=+el.dataset.day;setTimeout(async()=>{await store.update('leads',l.id,{followed:DAYS.filter(n=>n<=day),followLog:[...(l.followLog||[]),{day,at:new Date().toISOString(),status:'Opened'}]});route(true)},300)});
 route(true)})();
 </script>
-<script src="studio.js"></script></body></html>
+<script type="text/atlas" src="studio.js"></script><script type="text/atlas" src="features/loader.js"></script><script>
+/* Step 97: main data lives in IndexedDB; the old localStorage copy is kept until two reopens */
+(async()=>{
+const K=false?'atlas-agent-v1':'atlas-data-v1',M=K+'-idb',ls=localStorage;
+const get=k=>{try{return ls.getItem(k)}catch(e){return null}},put=(k,v)=>{try{ls.setItem(k,v)}catch(e){}};
+const count=s=>JSON.stringify(Object.entries(JSON.parse(s)).map(([k,v])=>[k,Array.isArray(v)?v.length:0]));
+let db,raw=null,next=null,job=null,chain=Promise.resolve();
+const run=(mode,f)=>new Promise((ok,no)=>{const t=db.transaction('kv',mode),r=f(t.objectStore('kv'));t.oncomplete=()=>ok(r.result);t.onabort=t.onerror=()=>no(t.error)});
+const write=v=>run('readwrite',s=>s.put(v,K));
+const text=v=>typeof v==='string'?v:JSON.stringify(v);
+/* saves made while a write is running are merged into one following write */
+window.ADB={get raw(){return raw},set(v){if(!db){try{ls.setItem(K,text(v));return Promise.resolve()}catch(e){return Promise.reject(e)}}
+ next=v;if(!job){job=chain.then(()=>{job=null;return write(text(next))}).then(()=>{if(get(M)===null)put(M,'2')});chain=job.catch(()=>{})}return job}};
+const old=get(K),mark=get(M);
+try{
+ db=await new Promise((ok,no)=>{const r=indexedDB.open('atlas_data',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+ db.onversionchange=()=>db.close();
+ if(mark===null&&old!==null){count(old);await write(old);raw=await run('readonly',s=>s.get(K));if(count(raw)!==count(old))throw Error('copy check failed');put(M,'0')}
+ else{raw=await run('readonly',s=>s.get(K))??null;
+  if(mark!==null){if(raw===null)throw Error('saved data missing');const n=+mark+1;put(M,String(n));if(n>=2)try{ls.removeItem(K)}catch(e){}}}
+}catch(e){
+ if(mark!==null){document.body.innerHTML='<div style="padding:24px;font-family:sans-serif"><h3>Could not open your saved data</h3><p>Nothing was deleted. Close other Atlas tabs and try again. Do not clear site data.</p><button onclick="location.reload()">Try again</button></div>';return}
+ db=null;raw=old}
+for(const s of document.querySelectorAll('script[type^="text/atlas"]')){
+ const n=document.createElement('script');if(s.type.endsWith('module'))n.type='module';
+ if(s.getAttribute('src')){n.src=s.getAttribute('src');await new Promise(r=>{n.onload=n.onerror=r;document.body.appendChild(n)})}
+ else{n.textContent=s.textContent;document.body.appendChild(n)}}
+})();
+</script>
+</body></html>
