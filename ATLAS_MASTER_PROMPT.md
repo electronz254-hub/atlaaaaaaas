@@ -217,7 +217,7 @@ Pass: pressing the shortcut for a screen's main "add" action opens that screen's
 **[x] 45. Landlord pitch.** Printable proposal from the agent's real figures, services and fee.
 
 ### Phase F: Insight and automation
-**[ ] 46. Dashboard.** Collection rate, days to let, deals, commission, by property and month.
+**[x] 46. Dashboard.** Collection rate, days to let, deals, commission, by property and month.
 
 **[x] 47. Rent comparison and scenario.** Median rent by area and unit type from own records, with sample count; test a rise against a user-entered vacancy assumption.
 
