@@ -1286,6 +1286,17 @@ for(const s of document.querySelectorAll('script[type^="text/atlas"]')){
 /* Table view: a small pill, not a banner */
 body.two #root a.btn.link[href="#table"]{display:table;width:auto;height:32px;line-height:32px;padding:0 16px;font-size:13px;margin:10px 0 0 auto}
 }
+@media(min-width:900px){
+/* list column: one tight rhythm */
+body.two #root h2{font-size:14px;color:var(--sub);margin:14px 8px 6px;padding:0;line-height:20px}
+body.two #root .search,body.two #root .seg{margin-bottom:10px}
+body.two #root a.btn.link[href="#table"]{display:block;width:100%;margin:0;height:36px;line-height:36px;background:var(--g);color:var(--tint);box-shadow:var(--rim)}
+body.two #root .list{border-radius:16px;margin-bottom:0}
+body.two #root .row,body.two #root .row .body{min-height:40px!important}
+.ws .th .pf{min-width:320px!important}
+/* slim scrollbars everywhere */
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+}
 </style>
 <script>
 /* even out two-column screens: move bottom cards from the longer column to the shorter one */
