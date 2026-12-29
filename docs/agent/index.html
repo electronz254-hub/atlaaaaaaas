@@ -1267,4 +1267,36 @@ for(const s of document.querySelectorAll('script[type^="text/atlas"]')){
  else{n.textContent=s.textContent;document.body.appendChild(n)}}
 })();
 </script>
+<style id="layout-fix">
+@media(min-width:900px){
+.screen>.ws,.top{max-width:1360px}
+.ws .gc>.stats,.ws .sec>.stats{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))!important}
+.ws .stats b{font-size:clamp(17px,1.5vw,21px)}
+}
+@media(max-width:999px){.stats b{white-space:nowrap;font-size:clamp(18px,5.6vw,24px)}}
+@media(min-width:900px){
+/* columns end level */
+.ws .g2{align-items:stretch!important}
+.ws .gc>.sec:last-child{flex:1 0 auto}
+/* long lists scroll inside their card */
+.screen .ws .sec>.list:has(>:nth-child(13)){max-height:392px;overflow-y:auto;scrollbar-width:thin}
+/* compact Home header so work shows without scrolling */
+.screen .ws>.city{padding:16px 22px 14px}
+.city .sky{margin-top:10px}.city .win{min-height:52px;padding:8px}.city .win a,.city .win i{height:28px}
+/* Table view: a small pill, not a banner */
+body.two #root a.btn.link[href="#table"]{display:table;width:auto;height:32px;line-height:32px;padding:0 16px;font-size:13px;margin:10px 0 0 auto}
+}
+</style>
+<script>
+/* even out two-column screens: move bottom cards from the longer column to the shorter one */
+(()=>{let t;const run=()=>{if(innerWidth<900)return;
+document.querySelectorAll('.ws .g2').forEach(g=>{const c=[...g.children].filter(x=>x.classList.contains('gc'));
+ if(c.length!==2||!g.offsetHeight)return;
+ g.style.setProperty('align-items','start','important');
+ for(let i=0;i<6;i++){const h=x=>[...x.children].reduce((n,e)=>n+(e.offsetHeight?e.offsetHeight+16:0),0),[a,b]=h(c[0])>h(c[1])?c:[c[1],c[0]],gap=h(a)-h(b);
+  const off=e=>Math.abs(gap-2*(e.offsetHeight+16)),el=a.children.length>1&&[...a.children].filter((e,n)=>n>1&&e.matches('.sec')&&e.offsetHeight&&e.offsetHeight+16<gap).sort((x,y)=>off(x)-off(y))[0];
+  if(!el)break;b.appendChild(el)}
+ g.style.removeProperty('align-items');})};
+new MutationObserver(()=>{clearTimeout(t);t=setTimeout(run,60)}).observe(document.body,{childList:true,subtree:true});run()})();
+</script>
 </body></html>
